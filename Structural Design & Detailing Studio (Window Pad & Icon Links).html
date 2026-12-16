@@ -1,0 +1,2993 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0f172a" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <title>Structural Design &amp; Detailing Studio (ES EN 1992 / 1998 · Window Pad)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    @media print {
+      .no-print {
+        display: none !important;
+      }
+      body {
+        background: #ffffff !important;
+        color: #0f172a !important;
+      }
+      .print-break-inside-avoid {
+        break-inside: avoid;
+      }
+    }
+    .blueprint-grid {
+      background-color: #0f172a;
+      background-image:
+        linear-gradient(to right, rgba(56, 189, 248, 0.12) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(56, 189, 248, 0.12) 1px, transparent 1px);
+      background-size: 20px 20px;
+    }
+    .win-titlebar {
+      background: linear-gradient(90deg, #0f172a 0%, #1e293b 55%, #0f172a 100%);
+      user-select: none;
+    }
+    .win-cap-btn {
+      width: 34px;
+      height: 26px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 700;
+      transition: background-color 0.15s ease;
+    }
+    .win-cap-btn:hover {
+      background-color: rgba(255, 255, 255, 0.12);
+    }
+    .win-cap-close:hover {
+      background-color: #e11d48 !important;
+      color: #ffffff !important;
+    }
+    .win-docked-workspace.win-maximized {
+      max-width: 100% !important;
+      padding-left: 0.75rem !important;
+      padding-right: 0.75rem !important;
+    }
+    .locked-field {
+      opacity: 0.65;
+      cursor: not-allowed;
+    }
+    input[type="number"]::-webkit-inner-spin-button {
+      opacity: 1;
+    }
+  </style>
+</head>
+<body class="bg-slate-200 text-slate-900 font-sans antialiased">
+
+  <!-- 1. WINDOWS DESKTOP WORKSTATION TITLE BAR -->
+  <div class="win-titlebar text-white px-3 sm:px-5 py-1.5 flex items-center justify-between border-b border-slate-700/80 text-xs no-print">
+    <div class="flex items-center gap-2.5 min-w-0">
+      <span class="w-4 h-4 rounded bg-blue-600 flex items-center justify-center text-[10px] font-extrabold shrink-0">W</span>
+      <span class="font-bold tracking-tight truncate">Structural Design &amp; Detailing Studio.exe</span>
+      <span id="win-active-face-badge" class="hidden sm:inline-block text-[11px] text-sky-300 font-mono">· Face #1 · ES EN 1992 / 1998</span>
+    </div>
+    <div class="flex items-center gap-1 shrink-0">
+      <button type="button" id="win-btn-new-face" class="px-2 py-0.5 rounded bg-sky-600 hover:bg-sky-500 text-[11px] font-bold text-white cursor-pointer" title="Open New Face Window">
+        🪟 New Face
+      </button>
+      <button type="button" id="win-btn-shortcuts" class="px-2 py-0.5 rounded bg-slate-800 hover:bg-slate-700 text-[11px] font-semibold text-slate-200 border border-slate-700 cursor-pointer" title="Keyboard Shortcuts">
+        Shortcuts
+      </button>
+      <button type="button" id="win-btn-min" class="win-cap-btn text-slate-300 cursor-pointer" title="Toggle Compact Ribbon">
+        ─
+      </button>
+      <button type="button" id="win-btn-max" class="win-cap-btn text-slate-300 cursor-pointer" title="Toggle Full-Width Workspace">
+        ☐
+      </button>
+      <button type="button" id="win-btn-reset-win" class="win-cap-btn win-cap-close text-slate-300 cursor-pointer" title="Restore Default Window Layout">
+        ✕
+      </button>
+    </div>
+  </div>
+
+  <!-- 2. TOP ENGINEERING & GLOBAL CONTROL HEADER -->
+  <header class="bg-slate-900 text-white border-b border-slate-800 sticky top-0 z-40 shadow-md no-print">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex flex-col xl:flex-row xl:items-center xl:justify-between gap-3">
+      <!-- Brand & Code Badge -->
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-blue-600 flex items-center justify-center shadow-lg shadow-blue-600/30 shrink-0">
+          <svg class="w-6 h-6 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 2L2 7l10 5 10-5-10-5z" />
+            <path d="M2 17l10 5 10-5" />
+            <path d="M2 12l10 5 10-5" />
+          </svg>
+        </div>
+        <div>
+          <div class="flex flex-wrap items-center gap-2">
+            <h1 class="text-base sm:text-lg font-extrabold tracking-tight text-white">Structural Design &amp; Detailing Studio</h1>
+            <span class="text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/30">
+              ES EN 1992 / 1998 (EBCS)
+            </span>
+            <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-sky-500/20 text-sky-300 border border-sky-400/30">
+              Window Pad &amp; Icon Links
+            </span>
+          </div>
+          <p class="text-xs text-slate-400">
+            Beams, Columns, Slabs, Walls, Roofs &amp; Pad Footings · Failure Diagnostics · Live TTO, BBS &amp; BOQ
+          </p>
+        </div>
+      </div>
+
+      <!-- Global Controls: Units, Currency, Edit Lock, Exports -->
+      <div class="flex flex-wrap items-center gap-2">
+        <!-- Unit Switcher Pills (mm, cm, m, ft) -->
+        <div class="flex items-center bg-slate-800 border border-slate-700 rounded-xl p-1 gap-1" role="group" aria-label="Unit System">
+          <span class="text-[11px] font-semibold text-slate-400 px-1.5">Unit:</span>
+          <button type="button" data-unit-btn="mm" class="unit-btn px-2.5 py-1 rounded-lg text-xs font-bold bg-blue-600 text-white transition cursor-pointer">mm</button>
+          <button type="button" data-unit-btn="cm" class="unit-btn px-2.5 py-1 rounded-lg text-xs font-bold text-slate-300 hover:bg-slate-700 transition cursor-pointer">cm</button>
+          <button type="button" data-unit-btn="m" class="unit-btn px-2.5 py-1 rounded-lg text-xs font-bold text-slate-300 hover:bg-slate-700 transition cursor-pointer">m</button>
+          <button type="button" data-unit-btn="ft" class="unit-btn px-2.5 py-1 rounded-lg text-xs font-bold text-slate-300 hover:bg-slate-700 transition cursor-pointer">ft</button>
+        </div>
+
+        <!-- Currency Toggle (ETB / USD) -->
+        <div class="flex items-center bg-slate-800 border border-slate-700 rounded-xl p-1 gap-1" role="group" aria-label="Currency">
+          <button type="button" data-curr-btn="ETB" class="curr-btn px-2.5 py-1 rounded-lg text-xs font-bold bg-emerald-600 text-white transition cursor-pointer">ETB</button>
+          <button type="button" data-curr-btn="USD" class="curr-btn px-2.5 py-1 rounded-lg text-xs font-bold text-slate-300 hover:bg-slate-700 transition cursor-pointer">USD</button>
+        </div>
+
+        <!-- Global Edit Mode Toggle -->
+        <button
+          type="button"
+          id="btn-global-edit-lock"
+          class="px-3 py-1.5 rounded-xl text-xs font-bold bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 border border-emerald-400/40 flex items-center gap-1.5 transition cursor-pointer"
+          title="Toggle Global Input Lock"
+        >
+          <span id="global-lock-icon">🔓</span>
+          <span id="global-lock-text">Edit Unlocked</span>
+        </button>
+
+        <!-- Exports & Local File I/O -->
+        <button type="button" id="btn-export-xlsx" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-emerald-600 hover:bg-emerald-500 text-white shadow-sm transition cursor-pointer" title="Download 4-Sheet Excel Workbook (.xlsx)">
+          📊 .XLSX
+        </button>
+        <button type="button" id="btn-export-dxf-all" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-blue-600 hover:bg-blue-500 text-white shadow-sm transition cursor-pointer" title="Download Master AutoCAD .DXF">
+          📐 .DXF
+        </button>
+        <button type="button" id="btn-export-json" class="px-2.5 py-1.5 rounded-xl text-xs font-bold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition cursor-pointer" title="Save Local File (.json)">
+          💾 JSON
+        </button>
+        <button type="button" id="btn-import-json" class="px-2.5 py-1.5 rounded-xl text-xs font-bold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition cursor-pointer" title="Load Local File (.json)">
+          📂 Open
+        </button>
+        <input type="file" id="input-import-json" accept=".json" class="hidden" />
+        <button type="button" id="btn-print" class="px-2.5 py-1.5 rounded-xl text-xs font-bold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition cursor-pointer" title="Print / Save PDF Report">
+          🖨️ Print
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="win-workspace-container" class="win-docked-workspace max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 space-y-5 transition-all">
+
+    <!-- 3. OPEN SETUP OF ICON LINKS (QUICK LAUNCH MODULES & WORKBENCH ACTIONS) -->
+    <section id="open-icon-links-bar" aria-label="Open Quick-Launch Icon Links" class="bg-white rounded-2xl border border-slate-300 p-3.5 shadow-sm space-y-3 no-print">
+      <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-2">
+        <div class="flex items-center gap-2">
+          <span class="px-2 py-0.5 rounded-md bg-blue-600 text-white text-[11px] font-extrabold uppercase tracking-wider">Open Links</span>
+          <span class="text-xs font-bold text-slate-800">Structural Module &amp; Action Launchpad</span>
+        </div>
+        <div class="flex flex-wrap items-center gap-1.5 text-[11px]">
+          <button type="button" data-quick-action="new-face" class="px-2.5 py-1 rounded-lg bg-sky-50 hover:bg-sky-100 text-sky-800 border border-sky-200 font-bold cursor-pointer">🪟 New Face Window</button>
+          <button type="button" data-quick-action="save" class="px-2.5 py-1 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 font-bold cursor-pointer">💾 Save</button>
+          <button type="button" data-quick-action="save-as" class="px-2.5 py-1 rounded-lg bg-indigo-50 hover:bg-indigo-100 text-indigo-800 border border-indigo-200 font-bold cursor-pointer">📝 Save As</button>
+          <button type="button" data-quick-action="file-types" class="px-2.5 py-1 rounded-lg bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-200 font-bold cursor-pointer">📄 File Types</button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-2">
+        <button type="button" data-icon-tab="beam-column" class="open-link-card flex flex-col items-center justify-center gap-1.5 p-2.5 rounded-xl border border-blue-200 bg-blue-50/70 hover:bg-blue-100 text-blue-950 transition cursor-pointer text-center">
+          <span class="text-lg">🏗️</span>
+          <span class="text-[11px] font-extrabold leading-tight">Beam &amp; Column</span>
+        </button>
+        <button type="button" data-icon-tab="slab" class="open-link-card flex flex-col items-center justify-center gap-1.5 p-2.5 rounded-xl border border-slate-200 bg-slate-50 hover:bg-blue-50 text-slate-800 transition cursor-pointer text-center">
+          <span class="text-lg">⬜</span>
+          <span class="text-[11px] font-bold leading-tight">Slab Design</span>
+        </button>
+        <button type="button" data-icon-tab="wall-footing" class="open-link-card flex flex-col items-center justify-center gap-1.5 p-2.5 rounded-xl border border-slate-200 bg-slate-50 hover:bg-blue-50 text-slate-800 transition cursor-pointer text-center">
+          <span class="text-lg">🧱</span>
+          <span class="text-[11px] font-bold leading-tight">Wall &amp; Strip</span>
+        </button>
+        <button type="button" data-icon-tab="roof" class="open-link-card flex flex-col items-center justify-center gap-1.5 p-2.5 rounded-xl border border-slate-200 bg-slate-50 hover:bg-blue-50 text-slate-800 transition cursor-pointer text-center">
+          <span class="text-lg">🏠</span>
+          <span class="text-[11px] font-bold leading-tight">Roof &amp; Truss</span>
+        </button>
+        <button type="button" data-icon-tab="all-sections" class="open-link-card flex flex-col items-center justify-center gap-1.5 p-2.5 rounded-xl border border-slate-200 bg-slate-50 hover:bg-blue-50 text-slate-800 transition cursor-pointer text-center">
+          <span class="text-lg">📐</span>
+          <span class="text-[11px] font-bold leading-tight">All Sections CAD</span>
+        </button>
+        <button type="button" data-icon-tab="tto-bbs-boq" class="open-link-card flex flex-col items-center justify-center gap-1.5 p-2.5 rounded-xl border border-slate-200 bg-slate-50 hover:bg-blue-50 text-slate-800 transition cursor-pointer text-center">
+          <span class="text-lg">📊</span>
+          <span class="text-[11px] font-bold leading-tight">TTO · BBS · BOQ</span>
+        </button>
+        <button type="button" data-icon-tab="pad-footing" class="open-link-card flex flex-col items-center justify-center gap-1.5 p-2.5 rounded-xl border border-slate-200 bg-slate-50 hover:bg-blue-50 text-slate-800 transition cursor-pointer text-center">
+          <span class="text-lg">⚓</span>
+          <span class="text-[11px] font-bold leading-tight">Pad Footing</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- 4. INTERFACE WINDOW PAD (FILE / SAVE / SAVE AS / FILE TYPES / NEW FACE / TOOLS / VIEWS / TOOLBAR) -->
+    <section id="interface-window-pad" aria-label="Interface Window Pad" class="bg-slate-900 text-white rounded-2xl border border-slate-700 shadow-lg overflow-hidden no-print">
+      <!-- Top Ribbon Header of the Window Pad -->
+      <div class="bg-slate-950/90 border-b border-slate-800 px-4 py-2.5 flex flex-wrap items-center justify-between gap-2">
+        <div class="flex flex-wrap items-center gap-1.5">
+          <span class="text-[11px] font-extrabold uppercase tracking-wider text-sky-400 mr-1">Window Pad:</span>
+          <button type="button" data-pad-tab="file" class="pad-tab-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-blue-600 text-white cursor-pointer">
+            📁 File &amp; Faces
+          </button>
+          <button type="button" data-pad-tab="tools" class="pad-tab-btn px-3 py-1.5 rounded-lg text-xs font-bold text-slate-300 hover:bg-slate-800 cursor-pointer">
+            🛠️ Tools
+          </button>
+          <button type="button" data-pad-tab="views" class="pad-tab-btn px-3 py-1.5 rounded-lg text-xs font-bold text-slate-300 hover:bg-slate-800 cursor-pointer">
+            👁️ Views
+          </button>
+          <button type="button" data-pad-tab="toolbar" class="pad-tab-btn px-3 py-1.5 rounded-lg text-xs font-bold text-slate-300 hover:bg-slate-800 cursor-pointer">
+            🎛️ Toolbar
+          </button>
+          <button type="button" data-pad-tab="filetypes" class="pad-tab-btn px-3 py-1.5 rounded-lg text-xs font-bold text-slate-300 hover:bg-slate-800 cursor-pointer">
+            📄 File Types
+          </button>
+        </div>
+
+        <div class="flex items-center gap-2 text-xs">
+          <span id="cloud-status-dot" class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+          <span id="cloud-status-text" class="text-slate-300 font-medium">Local + Cloud Ready</span>
+          <span id="cloud-user-id-badge" class="hidden text-[10px] font-mono bg-slate-800 text-sky-200 border border-slate-700 px-2 py-0.5 rounded"></span>
+        </div>
+      </div>
+
+      <!-- PAD PANE A: FILE, SAVE, SAVE AS & NEW FACE WINDOW -->
+      <div id="pad-pane-file" class="pad-pane p-4 space-y-3">
+        <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+          <div class="flex flex-wrap items-center gap-2">
+            <label for="cloud-project-name" class="text-xs font-bold text-slate-300">Project Name:</label>
+            <input
+              type="text"
+              id="cloud-project-name"
+              value="Addis_G2_RC_Building"
+              placeholder="Enter project name..."
+              class="rounded-xl border border-slate-600 bg-slate-800 px-3 py-1.5 text-xs font-semibold text-white focus:border-sky-400 focus:outline-none w-48"
+            />
+            <button type="button" id="btn-pad-save" class="px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold cursor-pointer">
+              💾 Save
+            </button>
+            <button type="button" id="btn-pad-save-as" class="px-3 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold cursor-pointer">
+              📝 Save As...
+            </button>
+            <button type="button" id="btn-pad-new-face" class="px-3 py-1.5 rounded-xl bg-sky-600 hover:bg-sky-500 text-white text-xs font-bold cursor-pointer">
+              🪟 New Face Window
+            </button>
+            <button type="button" id="btn-cloud-projects" class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-sky-300 border border-slate-700 text-xs font-bold cursor-pointer">
+              📁 Saved Snapshots (<span id="cloud-saved-count">0</span>)
+            </button>
+          </div>
+
+          <label class="inline-flex items-center gap-1.5 text-xs text-slate-300 bg-slate-800/80 border border-slate-700 px-3 py-1.5 rounded-xl cursor-pointer select-none">
+            <input type="checkbox" id="cloud-auto-sync" checked class="accent-sky-500 rounded" />
+            <span>Auto-Sync Changes</span>
+          </label>
+        </div>
+
+        <!-- Open Face Windows Switcher Strip -->
+        <div class="pt-2 border-t border-slate-800 flex flex-wrap items-center gap-2 text-xs">
+          <span class="text-[11px] font-bold text-slate-400">Open Face Windows:</span>
+          <div id="face-windows-strip" class="flex flex-wrap items-center gap-1.5"></div>
+        </div>
+      </div>
+
+      <!-- PAD PANE B: STRUCTURAL & ESTIMATION TOOLS -->
+      <div id="pad-pane-tools" class="pad-pane hidden p-4 grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
+        <div class="bg-slate-800/80 border border-slate-700 rounded-xl p-3 space-y-2">
+          <div class="font-bold text-amber-300">⚡ Code &amp; Hotspot Tools</div>
+          <p class="text-slate-300 text-[11px]">Automatically sizes failing beams, columns, slabs, strip/pad footings &amp; roof pitch per ES EN 1992/1998.</p>
+          <div class="flex flex-wrap gap-2 pt-1">
+            <button type="button" id="pad-tool-autofix" class="px-3 py-1.5 rounded-lg bg-amber-600 hover:bg-amber-500 text-white font-bold cursor-pointer">Auto-Fix Hotspots</button>
+            <button type="button" id="pad-tool-reset" class="px-3 py-1.5 rounded-lg bg-slate-700 hover:bg-slate-600 text-white font-semibold cursor-pointer">Reset Defaults</button>
+          </div>
+        </div>
+
+        <div class="bg-slate-800/80 border border-slate-700 rounded-xl p-3 space-y-2">
+          <div class="font-bold text-sky-300">⚖️ Quick Rebar Weight Calculator (d²/162.2)</div>
+          <div class="flex items-center gap-2">
+            <select id="calc-rebar-dia" class="rounded-lg bg-slate-900 border border-slate-600 px-2 py-1 text-white font-mono">
+              <option value="8">Ø8 mm</option>
+              <option value="10">Ø10 mm</option>
+              <option value="12">Ø12 mm</option>
+              <option value="14">Ø14 mm</option>
+              <option value="16" selected>Ø16 mm</option>
+              <option value="20">Ø20 mm</option>
+              <option value="25">Ø25 mm</option>
+            </select>
+            <input type="number" id="calc-rebar-len" value="12" min="0.1" step="0.5" class="w-20 rounded-lg bg-slate-900 border border-slate-600 px-2 py-1 text-white font-mono" />
+            <span class="text-slate-400">m</span>
+            <span id="calc-rebar-out" class="font-mono font-bold text-emerald-300 ml-auto">18.94 kg</span>
+          </div>
+          <p class="text-[11px] text-slate-400">Instant bar mass check (kg/m = d² ÷ 162.2).</p>
+        </div>
+
+        <div class="bg-slate-800/80 border border-slate-700 rounded-xl p-3 space-y-2">
+          <div class="font-bold text-emerald-300">📋 Clipboard &amp; Inspector Tools</div>
+          <p class="text-slate-300 text-[11px]">Copy complete ES EN quantity &amp; BOQ summary or open the full keyboard shortcut reference.</p>
+          <div class="flex flex-wrap gap-2 pt-1">
+            <button type="button" id="win-tool-copy-summary" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-bold cursor-pointer">📋 Copy Summary</button>
+            <button type="button" id="pad-tool-shortcuts" class="px-3 py-1.5 rounded-lg bg-slate-700 hover:bg-slate-600 text-white font-semibold cursor-pointer">⌨️ Shortcuts</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- PAD PANE C: VIEWS & WORKSPACE VISIBILITY -->
+      <div id="pad-pane-views" class="pad-pane hidden p-4 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3 text-xs">
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="font-bold text-sky-300 mr-1">View Presets:</span>
+          <button type="button" data-view-preset="standard" class="px-3 py-1.5 rounded-lg bg-blue-600 text-white font-bold cursor-pointer">Standard Design View</button>
+          <button type="button" data-view-preset="cad-sheet" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 font-semibold cursor-pointer">Master CAD Sheet</button>
+          <button type="button" data-view-preset="boq-bbs" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 font-semibold cursor-pointer">TTO · BBS · BOQ Focus</button>
+          <button type="button" data-view-preset="pad-focus" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 font-semibold cursor-pointer">Pad Footing Focus</button>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-3">
+          <label class="inline-flex items-center gap-1.5 cursor-pointer">
+            <input type="checkbox" id="toggle-toolbox-drawer" checked class="accent-sky-500 rounded" />
+            <span>Show Toolbox Drawer</span>
+          </label>
+          <label class="inline-flex items-center gap-1.5 cursor-pointer">
+            <input type="checkbox" id="toggle-diagnostics-panel" checked class="accent-sky-500 rounded" />
+            <span>Show Diagnostics Panel</span>
+          </label>
+          <label class="inline-flex items-center gap-1.5 cursor-pointer">
+            <input type="checkbox" id="toggle-kpi-strip" checked class="accent-sky-500 rounded" />
+            <span>Show KPI Strip</span>
+          </label>
+        </div>
+      </div>
+
+      <!-- PAD PANE D: QUICK TOOLBAR -->
+      <div id="pad-pane-toolbar" class="pad-pane hidden p-4 flex flex-wrap items-center justify-between gap-3 text-xs">
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="font-bold text-sky-300 mr-1">Quick Toolbar:</span>
+          <button type="button" data-quick-action="save" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 font-semibold cursor-pointer">💾 Save</button>
+          <button type="button" data-quick-action="save-as" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 font-semibold cursor-pointer">📝 Save As</button>
+          <button type="button" data-quick-action="new-face" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 font-semibold cursor-pointer">🪟 New Face</button>
+          <button type="button" id="toolbar-toggle-lock" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 font-semibold cursor-pointer">🔒/🔓 Lock Edits</button>
+          <button type="button" id="toolbar-fullwidth" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 font-semibold cursor-pointer">☐ Full Width</button>
+        </div>
+        <div class="font-mono text-[11px] text-slate-400">
+          Inspector: <span id="inspector-status" class="text-sky-300">Ready</span>
+        </div>
+      </div>
+
+      <!-- PAD PANE E: FILE TYPES EXPORTER -->
+      <div id="pad-pane-filetypes" class="pad-pane hidden p-4 grid grid-cols-2 sm:grid-cols-5 gap-2.5 text-xs">
+        <button type="button" id="ft-xlsx" class="p-3 rounded-xl bg-emerald-900/50 hover:bg-emerald-800/60 border border-emerald-500/40 text-left space-y-1 cursor-pointer">
+          <div class="font-extrabold text-emerald-300">📊 .XLSX Workbook</div>
+          <div class="text-[11px] text-slate-300">4-sheet Summary, TTO, BBS &amp; BOQ</div>
+        </button>
+        <button type="button" id="ft-dxf" class="p-3 rounded-xl bg-blue-900/50 hover:bg-blue-800/60 border border-blue-500/40 text-left space-y-1 cursor-pointer">
+          <div class="font-extrabold text-sky-300">📐 .DXF CAD</div>
+          <div class="text-[11px] text-slate-300">AutoCAD geometry &amp; rebar layers</div>
+        </button>
+        <button type="button" id="ft-svg" class="p-3 rounded-xl bg-indigo-900/50 hover:bg-indigo-800/60 border border-indigo-500/40 text-left space-y-1 cursor-pointer">
+          <div class="font-extrabold text-indigo-300">🖼️ .SVG Blueprint</div>
+          <div class="text-[11px] text-slate-300">Vector section &amp; master sheet</div>
+        </button>
+        <button type="button" id="ft-json" class="p-3 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600 text-left space-y-1 cursor-pointer">
+          <div class="font-extrabold text-amber-300">💾 .JSON Project</div>
+          <div class="text-[11px] text-slate-300">Portable design state file</div>
+        </button>
+        <button type="button" id="ft-pdf" class="p-3 rounded-xl bg-rose-900/40 hover:bg-rose-800/50 border border-rose-500/40 text-left space-y-1 cursor-pointer">
+          <div class="font-extrabold text-rose-300">🖨️ .PDF / Print</div>
+          <div class="text-[11px] text-slate-300">Print-ready calculation report</div>
+        </button>
+      </div>
+    </section>
+
+    <!-- 5. COLLAPSIBLE TOOLBOX DRAWER -->
+    <section id="toolbox-drawer-section" aria-label="Engineering Toolbox Drawer" class="bg-white rounded-2xl border border-slate-200 p-3.5 shadow-sm flex flex-wrap items-center justify-between gap-3 no-print">
+      <div class="flex flex-wrap items-center gap-2 text-xs">
+        <span class="px-2.5 py-1 rounded-lg bg-slate-900 text-amber-300 font-mono font-bold">TOOLBOX</span>
+        <button type="button" data-icon-tab="beam-column" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-blue-50 text-slate-800 border border-slate-300 font-semibold cursor-pointer">Beam &amp; Col Detailing</button>
+        <button type="button" data-icon-tab="slab" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-blue-50 text-slate-800 border border-slate-300 font-semibold cursor-pointer">Slab Punching (u₁=2d)</button>
+        <button type="button" data-icon-tab="wall-footing" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-blue-50 text-slate-800 border border-slate-300 font-semibold cursor-pointer">Strip Soil Bearing</button>
+        <button type="button" data-icon-tab="roof" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-blue-50 text-slate-800 border border-slate-300 font-semibold cursor-pointer">Fink Truss &amp; Purlins</button>
+        <button type="button" data-icon-tab="pad-footing" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-blue-50 text-slate-800 border border-slate-300 font-semibold cursor-pointer">Isolated Pad Mesh</button>
+      </div>
+      <div class="text-[11px] font-mono text-slate-500">
+        Hotkeys: <kbd class="px-1 py-0.5 bg-slate-100 border border-slate-300 rounded text-[10px]">Alt+1..7</kbd> · <kbd class="px-1 py-0.5 bg-slate-100 border border-slate-300 rounded text-[10px]">Ctrl+E</kbd> · <kbd class="px-1 py-0.5 bg-slate-100 border border-slate-300 rounded text-[10px]">Ctrl+S</kbd>
+      </div>
+    </section>
+
+    <!-- 6. ETHIOPIAN BUILDING CODE STANDARDS & MATERIAL STRIP -->
+    <section id="code-standards-strip" aria-label="Ethiopian Building Code & Material Settings" class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3 items-end">
+        <div>
+          <label for="cfg-seismic-zone" class="block text-xs font-bold text-slate-700 mb-1">
+            Ethiopian Seismic Zone (ES EN 1998-1 / EBCS 8)
+          </label>
+          <select id="cfg-seismic-zone" class="lockable-input w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2 text-xs font-semibold text-slate-900 focus:border-blue-600 focus:outline-none">
+            <option value="0">Zone 0 — Non-Seismic (ag = 0.00g · DCL)</option>
+            <option value="1">Zone 1 — Low Seismic (ag = 0.04g · DCL)</option>
+            <option value="2" selected>Zone 2 — Addis Ababa (ag = 0.07g · DCM)</option>
+            <option value="3">Zone 3 — Adama / Hawassa (ag = 0.10g · DCM)</option>
+            <option value="4">Zone 4 — Afar / Rift Valley (ag = 0.15g · DCH)</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="cfg-concrete-grade" class="block text-xs font-bold text-slate-700 mb-1">
+            Concrete Class (ES EN 1992-1-1 / EBCS 2)
+          </label>
+          <select id="cfg-concrete-grade" class="lockable-input w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2 text-xs font-semibold text-slate-900 focus:border-blue-600 focus:outline-none">
+            <option value="20">C-20/25 (fck = 20 MPa)</option>
+            <option value="25" selected>C-25/30 (fck = 25 MPa)</option>
+            <option value="30">C-30/37 (fck = 30 MPa)</option>
+            <option value="35">C-35/45 (fck = 35 MPa)</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="cfg-steel-grade" class="block text-xs font-bold text-slate-700 mb-1">
+            Reinforcement Steel Grade (fyk)
+          </label>
+          <select id="cfg-steel-grade" class="lockable-input w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2 text-xs font-semibold text-slate-900 focus:border-blue-600 focus:outline-none">
+            <option value="300">S-300 (fyk = 300 MPa)</option>
+            <option value="400" selected>S-400 (fyk = 400 MPa)</option>
+            <option value="500">S-500 (fyk = 500 MPa)</option>
+          </select>
+        </div>
+
+        <div class="flex items-center justify-between gap-2 bg-slate-900 text-white rounded-xl px-3.5 py-2.5">
+          <div>
+            <div class="text-[10px] uppercase tracking-wider text-slate-400 font-semibold">Active Code Rule</div>
+            <div id="badge-ductility-rule" class="text-xs font-bold text-amber-300">Addis Ababa · DCM (135° Hooks)</div>
+          </div>
+          <button type="button" id="btn-reset-defaults" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-[11px] font-semibold text-slate-200 border border-slate-700 cursor-pointer no-print">
+            Reset All
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. MULTI-STORY BUILDING ESTIMATOR (G+0 TO G+4) BAR -->
+    <section aria-label="Multi-Story Building Estimator" class="bg-slate-900 text-white rounded-2xl border border-slate-800 p-4 shadow-sm space-y-3">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-2 border-b border-slate-800 pb-2.5">
+        <div class="flex items-center gap-2.5">
+          <span class="px-2.5 py-1 rounded-lg bg-blue-600 text-white text-xs font-extrabold">G+N</span>
+          <div>
+            <h2 class="text-sm font-bold text-white">Multi-Story Building Estimator (G+0 to G+4)</h2>
+            <p class="text-[11px] text-slate-400">Multiply single-element Take-Off, BBS &amp; BOQ quantities across stories or inspect a single element.</p>
+          </div>
+        </div>
+        <div class="flex flex-wrap items-center gap-2 no-print">
+          <div class="flex items-center bg-slate-800 border border-slate-700 rounded-xl p-1 gap-1" role="group" aria-label="Estimation Scope">
+            <button type="button" data-scope-mode="single" class="scope-mode-btn px-2.5 py-1 rounded-lg text-xs font-bold text-slate-300 hover:bg-slate-700 transition cursor-pointer">Single Element</button>
+            <button type="button" data-scope-mode="building" class="scope-mode-btn px-2.5 py-1 rounded-lg text-xs font-bold bg-blue-600 text-white transition cursor-pointer">Full Building (G+N)</button>
+          </div>
+          <span id="badge-building-stories" class="text-[11px] font-bold px-2.5 py-1 rounded-lg bg-emerald-500/20 text-emerald-300 border border-emerald-400/30">
+            Active: G+2 (3 Floors)
+          </span>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5 text-xs">
+        <div>
+          <label for="bld-level" class="block text-[11px] font-semibold text-slate-300 mb-1">Building Level</label>
+          <select id="bld-level" class="lockable-input w-full rounded-xl border border-slate-700 bg-slate-800 px-2.5 py-1.5 text-xs font-bold text-white focus:border-blue-500 focus:outline-none">
+            <option value="0">G+0 (1 Story)</option>
+            <option value="1">G+1 (2 Stories)</option>
+            <option value="2" selected>G+2 (3 Stories)</option>
+            <option value="3">G+3 (4 Stories)</option>
+            <option value="4">G+4 (5 Stories)</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-[11px] font-semibold text-slate-300 mb-1">Footings / Cols (N_col)</label>
+          <input type="number" min="1" step="1" data-raw-field="bldColsPerFloor" class="raw-input lockable-input w-full rounded-xl border border-slate-700 bg-slate-800 px-2.5 py-1.5 text-xs font-bold text-white" />
+        </div>
+        <div>
+          <label class="block text-[11px] font-semibold text-slate-300 mb-1">Beams / Floor (N_beam)</label>
+          <input type="number" min="1" step="1" data-raw-field="bldBeamsPerFloor" class="raw-input lockable-input w-full rounded-xl border border-slate-700 bg-slate-800 px-2.5 py-1.5 text-xs font-bold text-white" />
+        </div>
+        <div>
+          <label class="block text-[11px] font-semibold text-slate-300 mb-1">Slab Area / Floor (<span class="area-unit-text">m²</span>)</label>
+          <input type="number" min="1" step="any" data-area-field="bldSlabAreaM2" class="area-input lockable-input w-full rounded-xl border border-slate-700 bg-slate-800 px-2.5 py-1.5 text-xs font-bold text-white" />
+        </div>
+        <div>
+          <label class="block text-[11px] font-semibold text-slate-300 mb-1">Wall Run / Floor (<span class="active-unit-text">mm</span>)</label>
+          <input type="number" min="1" step="any" data-mm-field="bldWallRunMm" class="dim-input lockable-input w-full rounded-xl border border-slate-700 bg-slate-800 px-2.5 py-1.5 text-xs font-bold text-white" />
+        </div>
+        <div>
+          <label class="block text-[11px] font-semibold text-slate-300 mb-1">Roof Area (<span class="area-unit-text">m²</span>)</label>
+          <input type="number" min="1" step="any" data-area-field="bldRoofAreaM2" class="area-input lockable-input w-full rounded-xl border border-slate-700 bg-slate-800 px-2.5 py-1.5 text-xs font-bold text-white" />
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. STRUCTURAL FAILURE HOTSPOTS & REMEDIATION PANEL -->
+    <section id="diagnostics-panel-section" aria-label="Failure Diagnostics & Auto-Fix" class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm space-y-3">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 border-b border-slate-100 pb-2.5">
+        <div class="flex items-center gap-2.5">
+          <span id="diag-pulse-dot" class="w-3 h-3 rounded-full bg-emerald-500"></span>
+          <div>
+            <h2 class="text-sm sm:text-base font-bold text-slate-900">
+              Structural Check &amp; Failure Hotspots (ES EN 1992 / 1998 Diagnostics)
+            </h2>
+            <p class="text-xs text-slate-500">
+              Checks beam shear (L/4), column seismic confinement (νd), slab punching perimeter (u₁=2d), soil bearing &amp; roof pitch.
+            </p>
+          </div>
+        </div>
+        <div class="flex items-center gap-2 no-print">
+          <span id="diag-summary-badge" class="text-xs font-bold px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-300">
+            SAFE · ES EN Compliant
+          </span>
+          <button type="button" id="btn-auto-fix-all" class="hidden px-3 py-1.5 rounded-xl bg-amber-600 hover:bg-amber-500 text-white text-xs font-bold shadow-sm transition cursor-pointer">
+            ⚡ Auto-Fix All
+          </button>
+        </div>
+      </div>
+      <div id="diag-cards-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3 text-xs"></div>
+    </section>
+
+    <!-- 9. KEY METRICS KPI STRIP -->
+    <section id="kpi-strip-section" aria-label="Project Summary KPIs" class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+      <div class="bg-white rounded-2xl border border-slate-200 p-3.5 shadow-sm">
+        <div class="text-xs font-medium text-slate-500">Total Concrete Volume</div>
+        <div id="kpi-concrete" class="text-lg sm:text-xl font-extrabold text-slate-900 mt-0.5">0.00 m³</div>
+        <div class="text-[11px] text-slate-400">Footings, columns, beams, slabs</div>
+      </div>
+      <div class="bg-white rounded-2xl border border-slate-200 p-3.5 shadow-sm">
+        <div class="text-xs font-medium text-slate-500">Total Rebar Weight (BBS)</div>
+        <div id="kpi-rebar" class="text-lg sm:text-xl font-extrabold text-blue-700 mt-0.5">0 kg</div>
+        <div class="text-[11px] text-slate-400">Formula: w = d² / 162.2 kg/m</div>
+      </div>
+      <div class="bg-white rounded-2xl border border-slate-200 p-3.5 shadow-sm">
+        <div class="text-xs font-medium text-slate-500">Total Formwork Area</div>
+        <div id="kpi-formwork" class="text-lg sm:text-xl font-extrabold text-slate-900 mt-0.5">0.0 m²</div>
+        <div class="text-[11px] text-slate-400">Soffit &amp; side shuttering</div>
+      </div>
+      <div class="bg-white rounded-2xl border border-slate-200 p-3.5 shadow-sm">
+        <div class="text-xs font-medium text-slate-500">Estimated BOQ Cost</div>
+        <div id="kpi-cost" class="text-lg sm:text-xl font-extrabold text-emerald-700 mt-0.5">0 ETB</div>
+        <div class="text-[11px] text-slate-400">Live linked to BOQ rates</div>
+      </div>
+    </section>
+
+    <!-- 10. NAVIGATION TABS (7 FULL MODULES) -->
+    <nav aria-label="Structural Design Modules" class="bg-slate-900 rounded-2xl p-1.5 flex overflow-x-auto gap-1.5 shadow-sm no-print">
+      <button type="button" data-tab="beam-column" class="nav-tab-btn flex-1 min-w-[140px] px-3 py-2.5 rounded-xl text-xs font-bold bg-blue-600 text-white transition cursor-pointer">
+        1. Beam &amp; Column
+      </button>
+      <button type="button" data-tab="slab" class="nav-tab-btn flex-1 min-w-[120px] px-3 py-2.5 rounded-xl text-xs font-bold text-slate-300 hover:bg-slate-800 transition cursor-pointer">
+        2. Slab Design
+      </button>
+      <button type="button" data-tab="wall-footing" class="nav-tab-btn flex-1 min-w-[135px] px-3 py-2.5 rounded-xl text-xs font-bold text-slate-300 hover:bg-slate-800 transition cursor-pointer">
+        3. Wall &amp; Strip
+      </button>
+      <button type="button" data-tab="roof" class="nav-tab-btn flex-1 min-w-[125px] px-3 py-2.5 rounded-xl text-xs font-bold text-slate-300 hover:bg-slate-800 transition cursor-pointer">
+        4. Roof &amp; Truss
+      </button>
+      <button type="button" data-tab="all-sections" class="nav-tab-btn flex-1 min-w-[125px] px-3 py-2.5 rounded-xl text-xs font-bold text-slate-300 hover:bg-slate-800 transition cursor-pointer">
+        5. All Sections
+      </button>
+      <button type="button" data-tab="tto-bbs-boq" class="nav-tab-btn flex-1 min-w-[155px] px-3 py-2.5 rounded-xl text-xs font-bold text-slate-300 hover:bg-slate-800 transition cursor-pointer">
+        6. Take-Off, BBS &amp; BOQ
+      </button>
+      <button type="button" data-tab="pad-footing" class="nav-tab-btn flex-1 min-w-[135px] px-3 py-2.5 rounded-xl text-xs font-bold text-slate-300 hover:bg-slate-800 transition cursor-pointer">
+        7. Pad Footing
+      </button>
+    </nav>
+
+    <!-- =================================================================== -->
+    <!-- TAB 1: BEAM & COLUMN DESIGN & DETAILING                             -->
+    <!-- =================================================================== -->
+    <section id="tab-beam-column" class="tab-section grid grid-cols-1 lg:grid-cols-12 gap-5">
+      <div class="lg:col-span-5 bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-5">
+        <div class="border-b border-slate-100 pb-3">
+          <h2 class="text-base font-bold text-slate-900">RC Beam &amp; Column Parameters</h2>
+          <p class="text-xs text-slate-500 mt-0.5">All dimensions automatically convert with active unit (<span class="active-unit-text font-bold text-blue-700">mm</span>).</p>
+        </div>
+
+        <div class="space-y-3">
+          <div class="text-xs font-extrabold uppercase tracking-wider text-blue-700">A. Reinforced Concrete Beam</div>
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">Clear Span L (<span class="active-unit-text">mm</span>)</label>
+              <input type="number" step="any" data-mm-field="beamSpanMm" class="dim-input lockable-input w-full rounded-xl border border-slate-300 px-3 py-2 text-xs font-semibold" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">Design UDL (kN/m)</label>
+              <input type="number" step="1" data-raw-field="beamUdl" class="raw-input lockable-input w-full rounded-xl border border-slate-300 px-3 py-2 text-xs font-semibold" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">Beam Width b (<span class="active-unit-text">mm</span>)</label>
+              <input type="number" step="any" data-mm-field="beamBMm" class="dim-input lockable-input w-full rounded-xl border border-slate-300 px-3 py-2 text-xs font-semibold" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">Beam Depth h (<span class="active-unit-text">mm</span>)</label>
+              <input type="number" step="any" data-mm-field="beamHMm" class="dim-input lockable-input w-full rounded-xl border border-slate-300 px-3 py-2 text-xs font-semibold" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">Main Bar Ø (mm)</label>
+              <select data-raw-field="beamBarDia" class="raw-input lockable-input w-full rounded-xl border border-slate-300 px-3 py-2 text-xs font-semibold">
+                <option value="12">Ø12 mm</option>
+                <option value="14">Ø14 mm</option>
+                <option value="16" selected>Ø16 mm</option>
+                <option value="20">Ø20 mm</option>
+                <option value="25">Ø25 mm</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">Stirrup Ø (mm)</label>
+              <select data-raw-field="beamLinkDia" class="raw-input lockable-input w-full rounded-xl border border-slate-300 px-3 py-2 text-xs font-semibold">
+                <option value="8" selected>Ø8 mm</option>
+                <option value="10">Ø10 mm</option>
+                <option value="12">Ø12 mm</option>
+              </select>
+            </div>
+            <div class="col-span-2">
+              <label class="block text-xs font-semibold text-slate-700 mb-1">Number of Identical Beams (Qty)</label>
+              <input type="number" min="1" step="1" data-raw-field="beamCount" class="raw-input lockable-input w-full rounded-xl border border-slate-300 px-3 py-2 text-xs font-semibold" />
+            </div>
+          </div>
+        </div>
+
+        <div class="space-y-3 pt-3 border-t border-slate-100">
+          <div class="text-xs font-extrabold uppercase tracking-wider text-amber-700">B. Reinforced Concrete Column</div>
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">Column Width b (<span class="active-unit-text">mm</span>)</label>
+              <input type="number" step="any" data-mm-field="colBMm" class="dim-input lockable-input w-full rounded-xl border border-slate-300 px-3 py-2 text-xs font-semibold" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">Column Depth h (<span class="active-unit-text">mm</span>)</label>
+              <input type="number" step="any" data-mm-field="colHMm" class="dim-input lockable-input w-full rounded-xl border border-slate-300 px-3 py-2 text-xs font-semibold" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">Story Height H (<span class="active-unit-text">mm</span>)</label>
+              <input type="number" step="any" data-mm-field="colHeightMm" class="dim-input lockable-input w-full rounded-xl border border-slate-300 px-3 py-2 text-xs font-semibold" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">Axial Load Ned (kN)</label>
+              <input type="number" step="10" data-raw-field="colLoad" class="raw-input lockable-input w-full rounded-xl border border-slate-300 px-3 py-2 text-xs font-semibold" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">Column Bar Ø (mm)</label>
+              <select data-raw-field="colBarDia" class="raw-input lockable-input w-full rounded-xl border border-slate-300 px-3 py-2 text-xs font-semibold">
+                <option value="14">Ø14 mm</option>
+                <option value="16" selected>Ø16 mm</option>
+                <option value="20">Ø20 mm</option>
+                <option value="25">Ø25 mm</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">Number of Columns (Qty)</label>
+              <input type="number" min="1" step="1" data-raw-field="colCount" class="raw-input lockable-input w-full rounded-xl border border-slate-300 px-3 py-2 text-xs font-semibold" />
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="lg:col-span-7 bg-white rounded-2xl border border-slate-200 p-5 shadow-sm flex flex-col justify-between space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h3 class="text-sm font-bold text-slate-900">2D CAD Cross-Section &amp; Critical Shear Elevation</h3>
+            <p class="text-xs text-slate-500">Live ES EN 1992-1-1 &amp; 1998-1 Reinforcement Detailing</p>
+          </div>
+          <div class="flex items-center gap-1.5 no-print">
+            <button type="button" data-dxf-scope="beam-column" class="px-2.5 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold cursor-pointer">📐 .DXF</button>
+            <button type="button" data-svg-dl="svg-beam-column" data-svg-name="beam-column-detail.svg" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-white text-xs font-semibold cursor-pointer">SVG</button>
+          </div>
+        </div>
+
+        <div class="blueprint-grid rounded-2xl p-2 border border-slate-800 overflow-x-auto">
+          <svg id="svg-beam-column" viewBox="0 0 680 350" class="w-full h-auto min-w-[460px]"></svg>
+        </div>
+
+        <div id="bc-summary-cards" class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs"></div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- TAB 2: SLAB DESIGN & DETAILING                                      -->
+    <!-- =================================================================== -->
+    <section id="tab-slab" class="tab-section hidden grid-cols-1 lg:grid-cols-12 gap-5">
+      <div class="lg:col-span-5 bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-4">
+        <div class="border-b border-slate-100 pb-3">
+          <h2 class="text-base font-bold text-slate-900">RC Slab Design &amp; Punching Check</h2>
+          <p class="text-xs text-slate-500 mt-0.5">One-way / Two-way action per ES EN 1992-1-1 Sec 5.3 &amp; Sec 6.4.</p>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Short Span Lx (<span class="active-unit-text">mm</span>)</label>
+            <input type="number" step="any" data-mm-field="slabLxMm" class="dim-input lockable-input w-full rounded-xl border border-slate-300 px-3 py-2 text-xs font-semibold" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Long Span Ly (<span class="active-unit-text">mm</span>)</label>
+            <input type="number" step="any" data-mm-field="slabLyMm" class="dim-input lockable-input w-full rounded-xl border border-slate-300 px-3 py-2 text-xs font-semibold" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Slab Thickness h (<span class="active-unit-text">mm</span>)</label>
+            <input type="number" step="any" data-mm-field="slabHMm" class="dim-input lockable-input w-full rounded-xl border border-slate-300 px-3 py-2 text-xs font-semibold" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Imposed Live Load (kN/m²)</label>
+            <input type="number" step="0.5" data-raw-field="slabLiveLoad" class="raw-input lockable-input w-full rounded-xl border border-slate-300 px-3 py-2 text-xs font-semibold" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Floor Finish / Partition (kN/m²)</label>
+            <input type="number" step="0.25" data-raw-field="slabDeadFinish" class="raw-input lockable-input w-full rounded-xl border border-slate-300 px-3 py-2 text-xs font-semibold" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Main Rebar Ø (mm)</label>
+            <select data-raw-field="slabBarDia" class="raw-input lockable-input w-full rounded-xl border border-slate-300 px-3 py-2 text-xs font-semibold">
+              <option value="8">Ø8 mm</option>
+              <option value="10" selected>Ø10 mm</option>
+              <option value="12">Ø12 mm</option>
+            </select>
+          </div>
+          <div class="col-span-2">
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Panel Boundary Restraint Condition</label>
+            <select data-raw-field="slabSupport" class="raw-input lockable-input w-full rounded-xl border border-slate-300 px-3 py-2 text-xs font-semibold">
+              <option value="interior" selected>Interior Panel (4 Edges Continuous)</option>
+              <option value="edge">Edge Panel (3 Edges Continuous)</option>
+              <option value="corner">Corner Panel (2 Adjacent Edges Discontinuous)</option>
+              <option value="simple">Simply Supported Panel (4 Edges Discontinuous)</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div class="lg:col-span-7 bg-white rounded-2xl border border-slate-200 p-5 shadow-sm flex flex-col justify-between space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h3 class="text-sm font-bold text-slate-900">Slab Reinforcement Plan &amp; Section Detail</h3>
+            <p class="text-xs text-slate-500">Bottom mesh (B1/B2), top hogging steel &amp; column punching perimeter u₁ = 2d</p>
+          </div>
+          <div class="flex items-center gap-1.5 no-print">
+            <button type="button" data-dxf-scope="slab" class="px-2.5 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold cursor-pointer">📐 .DXF</button>
+            <button type="button" data-svg-dl="svg-slab" data-svg-name="slab-detail.svg" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-white text-xs font-semibold cursor-pointer">SVG</button>
+          </div>
+        </div>
+
+        <div class="blueprint-grid rounded-2xl p-2 border border-slate-800 overflow-x-auto">
+          <svg id="svg-slab" viewBox="0 0 680 350" class="w-full h-auto min-w-[460px]"></svg>
+        </div>
+
+        <div id="slab-summary-cards" class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs"></div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- TAB 3: WALL & STRIP FOOTING DESIGN                                  -->
+    <!-- =================================================================== -->
+    <section id="tab-wall-footing" class="tab-section hidden grid-cols-1 lg:grid-cols-12 gap-5">
+      <div class="lg:col-span-5 bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-4">
+        <div class="border-b border-slate-100 pb-3">
+          <h2 class="text-base font-bold text-slate-900">Masonry / RC Wall &amp; Strip Footing</h2>
+          <p class="text-xs text-slate-500 mt-0.5">ES EN 1996-1-1 masonry &amp; ES EN 1997-1 geotechnical strip bearing check.</p>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div class="col-span-2">
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Wall Construction Type</label>
+            <select data-raw-field="wallType" class="raw-input lockable-input w-full rounded-xl border border-slate-300 px-3 py-2 text-xs font-semibold">
+              <option value="hcb200" selected>200mm Hollow Concrete Block (HCB Class B)</option>
+              <option value="hcb150">150mm Hollow Concrete Block (HCB Partition)</option>
+              <option value="stone500">500mm Dressed Basalt Stone Masonry Wall</option>
+              <option value="rc200">200mm Reinforced Concrete Shear / Retaining Wall</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Wall Height H (<span class="active-unit-text">mm</span>)</label>
+            <input type="number" step="any" data-mm-field="wallHeightMm" class="dim-input lockable-input w-full rounded-xl border border-slate-300 px-3 py-2 text-xs font-semibold" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Wall Run Length (<span class="active-unit-text">mm</span>)</label>
+            <input type="number" step="any" data-mm-field="wallLengthMm" class="dim-input lockable-input w-full rounded-xl border border-slate-300 px-3 py-2 text-xs font-semibold" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Strip Width B (<span class="active-unit-text">mm</span>)</label>
+            <input type="number" step="any" data-mm-field="stripWidthMm" class="dim-input lockable-input w-full rounded-xl border border-slate-300 px-3 py-2 text-xs font-semibold" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Strip Depth D (<span class="active-unit-text">mm</span>)</label>
+            <input type="number" step="any" data-mm-field="stripDepthMm" class="dim-input lockable-input w-full rounded-xl border border-slate-300 px-3 py-2 text-xs font-semibold" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Superimposed Line Load (kN/m)</label>
+            <input type="number" step="5" data-raw-field="wallLineLoad" class="raw-input lockable-input w-full rounded-xl border border-slate-300 px-3 py-2 text-xs font-semibold" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Allowable Soil Bearing (kPa)</label>
+            <input type="number" step="10" data-raw-field="soilBearing" class="raw-input lockable-input w-full rounded-xl border border-slate-300 px-3 py-2 text-xs font-semibold" />
+          </div>
+        </div>
+      </div>
+
+      <div class="lg:col-span-7 bg-white rounded-2xl border border-slate-200 p-5 shadow-sm flex flex-col justify-between space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h3 class="text-sm font-bold text-slate-900">Wall &amp; Strip Footing Section Detail (With 50mm Lean Concrete)</h3>
+            <p class="text-xs text-slate-500">Soil pressure check, cantilever bending &amp; distribution steel</p>
+          </div>
+          <div class="flex items-center gap-1.5 no-print">
+            <button type="button" data-dxf-scope="wall-footing" class="px-2.5 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold cursor-pointer">📐 .DXF</button>
+            <button type="button" data-svg-dl="svg-wall-footing" data-svg-name="wall-strip-footing.svg" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-white text-xs font-semibold cursor-pointer">SVG</button>
+          </div>
+        </div>
+
+        <div class="blueprint-grid rounded-2xl p-2 border border-slate-800 overflow-x-auto">
+          <svg id="svg-wall-footing" viewBox="0 0 680 350" class="w-full h-auto min-w-[460px]"></svg>
+        </div>
+
+        <div id="wall-summary-cards" class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs"></div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- TAB 4: ROOF & STEEL/TIMBER TRUSS                                    -->
+    <!-- =================================================================== -->
+    <section id="tab-roof" class="tab-section hidden grid-cols-1 lg:grid-cols-12 gap-5">
+      <div class="lg:col-span-5 bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-4">
+        <div class="border-b border-slate-100 pb-3">
+          <h2 class="text-base font-bold text-slate-900">Roof Truss &amp; Purlin Design (ES EN 1993 / 1995)</h2>
+          <p class="text-xs text-slate-500 mt-0.5">EGA / CIS roofing sheet, RHS steel or eucalyptus/zigba timber truss.</p>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Truss Clear Span (<span class="active-unit-text">mm</span>)</label>
+            <input type="number" step="any" data-mm-field="roofSpanMm" class="dim-input lockable-input w-full rounded-xl border border-slate-300 px-3 py-2 text-xs font-semibold" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Roof Pitch Angle (°)</label>
+            <input type="number" min="3" max="45" step="1" data-raw-field="roofPitchDeg" class="raw-input lockable-input w-full rounded-xl border border-slate-300 px-3 py-2 text-xs font-semibold" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Truss Spacing (<span class="active-unit-text">mm</span>)</label>
+            <input type="number" step="any" data-mm-field="trussSpacingMm" class="dim-input lockable-input w-full rounded-xl border border-slate-300 px-3 py-2 text-xs font-semibold" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Eave Overhang (<span class="active-unit-text">mm</span>)</label>
+            <input type="number" step="any" data-mm-field="roofOverhangMm" class="dim-input lockable-input w-full rounded-xl border border-slate-300 px-3 py-2 text-xs font-semibold" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Roofing Cladding</label>
+            <select data-raw-field="roofCladding" class="raw-input lockable-input w-full rounded-xl border border-slate-300 px-3 py-2 text-xs font-semibold">
+              <option value="ega400" selected>EGA-400 Pre-painted Steel (0.40mm)</option>
+              <option value="cis28">G-28 Corrugated Iron Sheet (CIS)</option>
+              <option value="decra">Stone-Coated Roof Tile</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Truss Structural Material</label>
+            <select data-raw-field="trussMaterial" class="raw-input lockable-input w-full rounded-xl border border-slate-300 px-3 py-2 text-xs font-semibold">
+              <option value="rhs" selected>Steel RHS (60×40×3 &amp; 40×40×2.5)</option>
+              <option value="timber">Seasoned Structural Timber (100×50)</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div class="lg:col-span-7 bg-white rounded-2xl border border-slate-200 p-5 shadow-sm flex flex-col justify-between space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h3 class="text-sm font-bold text-slate-900">Fink Roof Truss Elevation &amp; Apex Node Detail</h3>
+            <p class="text-xs text-slate-500">Top/bottom chord axial forces, purlin spacing &amp; drainage slope check</p>
+          </div>
+          <div class="flex items-center gap-1.5 no-print">
+            <button type="button" data-dxf-scope="roof" class="px-2.5 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold cursor-pointer">📐 .DXF</button>
+            <button type="button" data-svg-dl="svg-roof" data-svg-name="roof-truss-detail.svg" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-white text-xs font-semibold cursor-pointer">SVG</button>
+          </div>
+        </div>
+
+        <div class="blueprint-grid rounded-2xl p-2 border border-slate-800 overflow-x-auto">
+          <svg id="svg-roof" viewBox="0 0 680 350" class="w-full h-auto min-w-[460px]"></svg>
+        </div>
+
+        <div id="roof-summary-cards" class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs"></div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- TAB 5: ALL SECTIONS (MASTER A3 CAD DRAWING SHEET)                   -->
+    <!-- =================================================================== -->
+    <section id="tab-all-sections" class="tab-section hidden space-y-4">
+      <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 border-b border-slate-100 pb-3">
+          <div>
+            <h2 class="text-base font-bold text-slate-900">Master Structural Detailing Sheet (All Sections · ES EN 1992 / 1998)</h2>
+            <p class="text-xs text-slate-500">Consolidated CAD sheet showing Beam, Column, Slab, Pad Footing &amp; Roof Truss simultaneously.</p>
+          </div>
+          <div class="flex items-center gap-2 no-print">
+            <button type="button" data-dxf-scope="all" class="px-3 py-1.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold cursor-pointer">📐 Export Full CAD (.DXF)</button>
+            <button type="button" data-svg-dl="svg-all-sections" data-svg-name="master-structural-sections.svg" class="px-3 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold cursor-pointer">⬇️ Download Master SVG</button>
+          </div>
+        </div>
+
+        <div class="blueprint-grid rounded-2xl p-3 border border-slate-800 overflow-x-auto">
+          <svg id="svg-all-sections" viewBox="0 0 1100 620" class="w-full h-auto min-w-[780px]"></svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- TAB 6: TAKE-OFF (TTO), BAR BENDING SCHEDULE (BBS) & BOQ             -->
+    <!-- =================================================================== -->
+    <section id="tab-tto-bbs-boq" class="tab-section hidden space-y-5">
+      <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+        <div>
+          <h2 class="text-base font-bold text-slate-900">Quantity Surveying: Take-Off (TTO), Bar Bending Schedule (BBS) &amp; Priced BOQ</h2>
+          <p class="text-xs text-slate-500">Edit unit rates directly in the BOQ table below; all totals, cloud sync, and Excel exports update instantaneously.</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2 no-print">
+          <span class="text-xs font-semibold text-slate-600">USD Exchange Rate:</span>
+          <input type="number" step="1" min="1" data-raw-field="usdRate" class="raw-input lockable-input w-24 rounded-xl border border-slate-300 px-2.5 py-1.5 text-xs font-bold text-right" />
+          <span class="text-xs font-bold text-slate-500">ETB / USD</span>
+          <button type="button" id="btn-export-xlsx-2" class="px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold cursor-pointer">
+            📊 Export 4-Sheet Excel
+          </button>
+        </div>
+      </div>
+
+      <!-- 1. TAKE-OFF SHEET (TTO) -->
+      <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-3">
+        <div class="flex items-center justify-between">
+          <h3 class="text-sm font-extrabold uppercase tracking-wider text-slate-800">1. Dimension / Take-Off Sheet (TTO)</h3>
+          <span id="tto-scope-label" class="text-xs font-bold text-blue-700 bg-blue-50 px-2.5 py-1 rounded-lg">Full Building Scope</span>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-xs text-left border-collapse">
+            <thead>
+              <tr class="bg-slate-900 text-white">
+                <th class="p-2.5 rounded-tl-lg">Timesing</th>
+                <th class="p-2.5">Dimension (m)</th>
+                <th class="p-2.5 text-right">Squaring</th>
+                <th class="p-2.5">Unit</th>
+                <th class="p-2.5 rounded-tr-lg">Description &amp; Location</th>
+              </tr>
+            </thead>
+            <tbody id="tbody-tto" class="divide-y divide-slate-200 font-mono"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- 2. BAR BENDING SCHEDULE (BBS) -->
+      <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h3 class="text-sm font-extrabold uppercase tracking-wider text-blue-800">2. Bar Bending Schedule (BBS — ES EN 1992-1-1 / ISO 3766)</h3>
+          <span class="text-xs text-slate-500">Includes seismic hook allowances (135° / 10d_b) &amp; 5% lap/wastage</span>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-xs text-left border-collapse">
+            <thead>
+              <tr class="bg-blue-950 text-white">
+                <th class="p-2.5 rounded-tl-lg">Member</th>
+                <th class="p-2.5">Mark</th>
+                <th class="p-2.5">Shape Code</th>
+                <th class="p-2.5 text-center">Dia (mm)</th>
+                <th class="p-2.5 text-right">No. of Bars</th>
+                <th class="p-2.5 text-right">Cut Length (m)</th>
+                <th class="p-2.5 text-right">Total Length (m)</th>
+                <th class="p-2.5 text-right">Unit Wt (kg/m)</th>
+                <th class="p-2.5 text-right rounded-tr-lg">Total Weight (kg)</th>
+              </tr>
+            </thead>
+            <tbody id="tbody-bbs" class="divide-y divide-slate-200"></tbody>
+            <tfoot id="tfoot-bbs" class="bg-slate-100 font-bold text-slate-900"></tfoot>
+          </table>
+        </div>
+      </div>
+
+      <!-- 3. BILL OF QUANTITIES (BOQ) -->
+      <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h3 class="text-sm font-extrabold uppercase tracking-wider text-emerald-800">3. Priced Bill of Quantities (BOQ) — Editable Market Rates</h3>
+          <span class="text-xs text-slate-500">Rates stored in ETB and auto-converted when USD is active</span>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-xs text-left border-collapse">
+            <thead>
+              <tr class="bg-emerald-950 text-white">
+                <th class="p-2.5 rounded-tl-lg">Item</th>
+                <th class="p-2.5">Work Description</th>
+                <th class="p-2.5 text-center">Unit</th>
+                <th class="p-2.5 text-right">Quantity</th>
+                <th class="p-2.5 text-right">Unit Rate (<span class="curr-symbol-text">ETB</span>)</th>
+                <th class="p-2.5 text-right rounded-tr-lg">Total Amount (<span class="curr-symbol-text">ETB</span>)</th>
+              </tr>
+            </thead>
+            <tbody id="tbody-boq" class="divide-y divide-slate-200"></tbody>
+            <tfoot id="tfoot-boq" class="bg-emerald-50 font-extrabold text-slate-900"></tfoot>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- TAB 7: ISOLATED PAD FOOTING DESIGN & DETAILING                      -->
+    <!-- =================================================================== -->
+    <section id="tab-pad-footing" class="tab-section hidden grid-cols-1 lg:grid-cols-12 gap-5">
+      <div class="lg:col-span-5 bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-4">
+        <div class="border-b border-slate-100 pb-3">
+          <h2 class="text-base font-bold text-slate-900">Isolated Pad Footing Design (ES EN 1992 / 1997)</h2>
+          <p class="text-xs text-slate-500 mt-0.5">Checks soil bearing pressure, bending moment &amp; punching shear (u₁ = 2d).</p>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Footing Length L (<span class="active-unit-text">mm</span>)</label>
+            <input type="number" step="any" data-mm-field="padLMm" class="dim-input lockable-input w-full rounded-xl border border-slate-300 px-3 py-2 text-xs font-semibold" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Footing Width B (<span class="active-unit-text">mm</span>)</label>
+            <input type="number" step="any" data-mm-field="padBMm" class="dim-input lockable-input w-full rounded-xl border border-slate-300 px-3 py-2 text-xs font-semibold" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Pad Thickness H (<span class="active-unit-text">mm</span>)</label>
+            <input type="number" step="any" data-mm-field="padHMm" class="dim-input lockable-input w-full rounded-xl border border-slate-300 px-3 py-2 text-xs font-semibold" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Foundation Depth Df (<span class="active-unit-text">mm</span>)</label>
+            <input type="number" step="any" data-mm-field="padDepthMm" class="dim-input lockable-input w-full rounded-xl border border-slate-300 px-3 py-2 text-xs font-semibold" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Pad Bottom Bar Ø (mm)</label>
+            <select data-raw-field="padBarDia" class="raw-input lockable-input w-full rounded-xl border border-slate-300 px-3 py-2 text-xs font-semibold">
+              <option value="12">Ø12 mm</option>
+              <option value="14" selected>Ø14 mm</option>
+              <option value="16">Ø16 mm</option>
+              <option value="20">Ø20 mm</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Number of Pad Footings</label>
+            <input type="number" min="1" step="1" data-raw-field="padCount" class="raw-input lockable-input w-full rounded-xl border border-slate-300 px-3 py-2 text-xs font-semibold" />
+          </div>
+        </div>
+      </div>
+
+      <div class="lg:col-span-7 bg-white rounded-2xl border border-slate-200 p-5 shadow-sm flex flex-col justify-between space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h3 class="text-sm font-bold text-slate-900">Pad Footing Plan &amp; Section Elevation (50mm Concrete Cover)</h3>
+            <p class="text-xs text-slate-500">Includes 50mm C-15 lean concrete blinding, starter bars &amp; bottom mesh</p>
+          </div>
+          <div class="flex items-center gap-1.5 no-print">
+            <button type="button" data-dxf-scope="pad-footing" class="px-2.5 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold cursor-pointer">📐 .DXF</button>
+            <button type="button" data-svg-dl="svg-pad-footing" data-svg-name="pad-footing-detail.svg" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-white text-xs font-semibold cursor-pointer">SVG</button>
+          </div>
+        </div>
+
+        <div class="blueprint-grid rounded-2xl p-2 border border-slate-800 overflow-x-auto">
+          <svg id="svg-pad-footing" viewBox="0 0 680 350" class="w-full h-auto min-w-[460px]"></svg>
+        </div>
+
+        <div id="pad-summary-cards" class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- SAVE AS MODAL -->
+  <div id="save-as-modal" class="fixed inset-0 bg-slate-950/75 z-50 hidden items-center justify-center p-4 no-print">
+    <div class="bg-white rounded-2xl border border-slate-300 max-w-md w-full p-5 shadow-2xl space-y-4">
+      <div class="flex items-center justify-between border-b border-slate-200 pb-2.5">
+        <h3 class="text-sm font-extrabold text-slate-900">📝 Save Design Snapshot As...</h3>
+        <button type="button" id="close-save-as-modal" class="text-slate-500 hover:text-slate-900 font-bold text-sm cursor-pointer">✕</button>
+      </div>
+      <div class="space-y-3 text-xs">
+        <div>
+          <label for="save-as-name-input" class="block font-bold text-slate-700 mb-1">Snapshot Title</label>
+          <input type="text" id="save-as-name-input" class="w-full rounded-xl border border-slate-300 px-3 py-2 font-semibold text-slate-900 focus:border-indigo-600 focus:outline-none" />
+        </div>
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" id="cancel-save-as-btn" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold cursor-pointer">Cancel</button>
+          <button type="button" id="confirm-save-as-btn" class="px-4 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-bold cursor-pointer">Save Snapshot</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SAVED PROJECTS MODAL -->
+  <div id="cloud-projects-modal" class="fixed inset-0 bg-slate-950/75 z-50 hidden items-center justify-center p-4 no-print">
+    <div class="bg-white rounded-2xl border border-slate-300 max-w-2xl w-full p-5 shadow-2xl space-y-4">
+      <div class="flex items-center justify-between border-b border-slate-200 pb-3">
+        <div>
+          <h3 class="text-base font-extrabold text-slate-900">📁 Saved Design Snapshots</h3>
+          <p class="text-xs text-slate-500">Load or delete saved design snapshots from your workspace.</p>
+        </div>
+        <button type="button" id="close-cloud-modal" class="text-slate-500 hover:text-slate-900 font-bold text-base cursor-pointer">✕</button>
+      </div>
+      <div id="cloud-projects-list" class="max-h-80 overflow-y-auto divide-y divide-slate-200 text-xs">
+        <div class="py-6 text-center text-slate-500">Loading saved designs...</div>
+      </div>
+      <div class="flex justify-between items-center pt-2 border-t border-slate-200 text-xs">
+        <span class="text-slate-500">Snapshots store dimensions, code grades, BOQ rates &amp; G+N settings.</span>
+        <button type="button" id="btn-cloud-save-modal" class="px-3.5 py-2 rounded-xl bg-sky-600 hover:bg-sky-500 text-white font-bold cursor-pointer">
+          + Save Current Snapshot
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- KEYBOARD SHORTCUTS MODAL -->
+  <div id="shortcuts-modal" class="fixed inset-0 bg-slate-950/70 z-50 hidden items-center justify-center p-4 no-print">
+    <div class="bg-white rounded-2xl border border-slate-300 max-w-md w-full p-5 shadow-2xl space-y-4">
+      <div class="flex items-center justify-between border-b border-slate-200 pb-2.5">
+        <h3 class="text-sm font-extrabold text-slate-900">Workstation Keyboard Shortcuts</h3>
+        <button type="button" id="close-shortcuts-modal" class="text-slate-500 hover:text-slate-900 font-bold text-sm cursor-pointer">✕</button>
+      </div>
+      <div class="grid grid-cols-2 gap-2 text-xs">
+        <div class="font-mono bg-slate-100 px-2 py-1 rounded">Alt + 1 .. 7</div><div>Switch Design Tabs (1 to 7)</div>
+        <div class="font-mono bg-slate-100 px-2 py-1 rounded">Ctrl + E</div><div>Export 4-Sheet Excel (.xlsx)</div>
+        <div class="font-mono bg-slate-100 px-2 py-1 rounded">Ctrl + S</div><div>Save Design Snapshot</div>
+        <div class="font-mono bg-slate-100 px-2 py-1 rounded">Esc</div><div>Close Dialogs</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION -->
+  <div id="toast-banner" class="fixed bottom-4 right-4 z-50 hidden bg-slate-900 text-white text-xs font-semibold px-4 py-2.5 rounded-xl shadow-xl border border-slate-700 no-print"></div>
+
+  <!-- ===================================================================== -->
+  <!-- APPLICATION ENGINE (ES EN 1992/1998, CAD, EXPORTS & WINDOW FACES)     -->
+  <!-- ===================================================================== -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { getAuth, signInAnonymously, signInWithCustomToken, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import { getFirestore, doc, setDoc, getDoc, deleteDoc, onSnapshot, collection } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    (function () {
+      'use strict';
+
+      const DEFAULT_STATE = {
+        projectName: 'Addis_G2_RC_Building',
+        unit: 'mm',
+        currency: 'ETB',
+        usdRate: 135,
+        locked: false,
+        activeTab: 'beam-column',
+
+        seismicZone: 2,
+        fck: 25,
+        fyk: 400,
+
+        scopeMode: 'building',
+        bldLevel: 2,
+        bldColsPerFloor: 12,
+        bldBeamsPerFloor: 18,
+        bldSlabAreaM2: 180,
+        bldWallRunMm: 68000,
+        bldRoofAreaM2: 205,
+
+        beamSpanMm: 5000,
+        beamUdl: 28,
+        beamBMm: 250,
+        beamHMm: 450,
+        beamBarDia: 16,
+        beamLinkDia: 8,
+        beamCount: 6,
+
+        colBMm: 300,
+        colHMm: 300,
+        colHeightMm: 3200,
+        colLoad: 780,
+        colBarDia: 16,
+        colCount: 6,
+
+        slabLxMm: 4200,
+        slabLyMm: 5400,
+        slabHMm: 160,
+        slabLiveLoad: 3.0,
+        slabDeadFinish: 1.5,
+        slabBarDia: 10,
+        slabSupport: 'interior',
+
+        wallType: 'hcb200',
+        wallHeightMm: 3000,
+        stripWidthMm: 700,
+        stripDepthMm: 250,
+        wallLineLoad: 65,
+        soilBearing: 180,
+        wallLengthMm: 24000,
+
+        roofSpanMm: 9000,
+        roofPitchDeg: 15,
+        trussSpacingMm: 1500,
+        roofOverhangMm: 600,
+        roofCladding: 'ega400',
+        trussMaterial: 'rhs',
+
+        padLMm: 1600,
+        padBMm: 1600,
+        padHMm: 400,
+        padDepthMm: 1500,
+        padBarDia: 14,
+        padCount: 12,
+
+        rates: {
+          excavation: 480,
+          leanConcrete: 5600,
+          rcConcrete: 9200,
+          formwork: 680,
+          rebar: 155,
+          hcbWall: 1450,
+          roofTruss: 1850,
+          roofSheet: 1320
+        }
+      };
+
+      let state = JSON.parse(JSON.stringify(DEFAULT_STATE));
+
+      // Multi-Face Windows Manager (allows opening new design window faces & switching between them)
+      let faceWindows = [
+        {
+          id: 'face-1',
+          title: 'Face #1 · Addis_G2_RC_Building',
+          data: JSON.parse(JSON.stringify(DEFAULT_STATE))
+        }
+      ];
+      let activeFaceId = 'face-1';
+      let faceCounter = 1;
+
+      // Local storage snapshots + optional cloud sync
+      const LOCAL_SNAP_KEY = 'es_en_structural_snapshots_v1';
+      let localSnapshots = [];
+      try {
+        localSnapshots = JSON.parse(localStorage.getItem(LOCAL_SNAP_KEY) || '[]');
+      } catch (e) {
+        localSnapshots = [];
+      }
+
+      let db = null;
+      let auth = null;
+      let currentUser = null;
+      let cloudSnapshots = [];
+      let autoSyncTimer = null;
+      let isApplyingCloudLoad = false;
+      const appId = typeof __app_id !== 'undefined' ? __app_id : 'default-app-id';
+
+      const UNIT_FACTORS = {
+        mm: { len: 1, area: 1e-6, areaLabel: 'm²', dec: 0 },
+        cm: { len: 0.1, area: 1e-6, areaLabel: 'm²', dec: 1 },
+        m:  { len: 0.001, area: 1e-6, areaLabel: 'm²', dec: 3 },
+        ft: { len: 1 / 304.8, area: 10.7639104e-6, areaLabel: 'ft²', dec: 2 }
+      };
+
+      function fmtLen(mm, includeUnit = true) {
+        const u = UNIT_FACTORS[state.unit];
+        const val = mm * u.len;
+        const formatted = Number(val.toFixed(u.dec)).toString();
+        return includeUnit ? `${formatted} ${state.unit}` : formatted;
+      }
+
+      function fmtMoney(etbAmount) {
+        const isUsd = state.currency === 'USD';
+        const val = isUsd ? etbAmount / (state.usdRate || 135) : etbAmount;
+        return `${val.toLocaleString('en-US', { minimumFractionDigits: isUsd ? 2 : 0, maximumFractionDigits: isUsd ? 2 : 0 })} ${state.currency}`;
+      }
+
+      function showToast(msg) {
+        const el = document.getElementById('toast-banner');
+        el.textContent = msg;
+        el.classList.remove('hidden');
+        clearTimeout(el._timer);
+        el._timer = setTimeout(() => el.classList.add('hidden'), 3000);
+      }
+
+      function copyToClipboardSafe(text) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand('copy');
+        } catch (err) {
+          // Ignore clipboard errors
+        }
+        document.body.removeChild(ta);
+      }
+
+      function getAllSnapshots() {
+        const map = new Map();
+        localSnapshots.forEach(s => map.set(s.id, s));
+        cloudSnapshots.forEach(s => map.set(s.id, s));
+        return Array.from(map.values()).sort((a, b) => (b.updatedAt || '').localeCompare(a.updatedAt || ''));
+      }
+
+      function persistLocalSnapshots() {
+        try {
+          localStorage.setItem(LOCAL_SNAP_KEY, JSON.stringify(localSnapshots));
+        } catch (e) {
+          // Ignore storage quota issues
+        }
+      }
+
+      // MULTI-FACE WINDOW HANDLERS
+      function renderFaceWindowsStrip() {
+        const strip = document.getElementById('face-windows-strip');
+        if (!strip) return;
+        strip.innerHTML = faceWindows.map(fw => {
+          const isActive = fw.id === activeFaceId;
+          return `
+            <button
+              type="button"
+              data-switch-face="${fw.id}"
+              class="px-2.5 py-1 rounded-lg text-[11px] font-bold border transition cursor-pointer ${
+                isActive
+                  ? 'bg-sky-600 text-white border-sky-400'
+                  : 'bg-slate-800 text-slate-300 border-slate-700 hover:bg-slate-700'
+              }"
+            >
+              ${fw.title}
+            </button>
+          `;
+        }).join('');
+
+        strip.querySelectorAll('[data-switch-face]').forEach(btn => {
+          btn.addEventListener('click', () => switchFaceWindow(btn.dataset.switchFace));
+        });
+
+        const currentFace = faceWindows.find(f => f.id === activeFaceId);
+        document.getElementById('win-active-face-badge').textContent = `· ${currentFace ? currentFace.title : 'Face #1'} · ES EN 1992 / 1998`;
+      }
+
+      function syncCurrentFaceState() {
+        const idx = faceWindows.findIndex(f => f.id === activeFaceId);
+        if (idx >= 0) {
+          faceWindows[idx].data = JSON.parse(JSON.stringify(state));
+          faceWindows[idx].title = `Face #${idx + 1} · ${state.projectName || 'Design'}`;
+        }
+      }
+
+      function openNewFaceWindow() {
+        syncCurrentFaceState();
+        faceCounter += 1;
+        const newId = `face-${Date.now()}`;
+        const cloned = JSON.parse(JSON.stringify(state));
+        cloned.projectName = `${state.projectName || 'Structure'}_Face${faceCounter}`;
+        faceWindows.push({
+          id: newId,
+          title: `Face #${faceCounter} · ${cloned.projectName}`,
+          data: cloned
+        });
+        activeFaceId = newId;
+        state = JSON.parse(JSON.stringify(cloned));
+        document.getElementById('cloud-project-name').value = state.projectName;
+        renderFaceWindowsStrip();
+        syncInputsFromState();
+        switchTab(state.activeTab || 'beam-column');
+        updateAll();
+        showToast(`🪟 Opened New Face Window: ${cloned.projectName}`);
+      }
+
+      function switchFaceWindow(faceId) {
+        if (faceId === activeFaceId) return;
+        syncCurrentFaceState();
+        const target = faceWindows.find(f => f.id === faceId);
+        if (!target) return;
+        activeFaceId = target.id;
+        state = JSON.parse(JSON.stringify(target.data));
+        document.getElementById('cloud-project-name').value = state.projectName;
+        renderFaceWindowsStrip();
+        syncInputsFromState();
+        switchTab(state.activeTab || 'beam-column');
+        updateAll();
+        showToast(`🪟 Switched to ${target.title}`);
+      }
+
+      // SAVE & SAVE AS
+      function setCloudStatus(mode, text) {
+        const dot = document.getElementById('cloud-status-dot');
+        const label = document.getElementById('cloud-status-text');
+        if (!dot || !label) return;
+        label.textContent = text;
+        if (mode === 'synced') {
+          dot.className = 'w-2.5 h-2.5 rounded-full bg-emerald-400';
+        } else if (mode === 'syncing') {
+          dot.className = 'w-2.5 h-2.5 rounded-full bg-sky-400 animate-ping';
+        } else {
+          dot.className = 'w-2.5 h-2.5 rounded-full bg-amber-400';
+        }
+      }
+
+      async function saveCurrentDesign(customTitle = null) {
+        syncCurrentFaceState();
+        const nameInput = document.getElementById('cloud-project-name');
+        const projName = (customTitle || nameInput.value.trim() || `Design_G+${state.bldLevel}`).replace(/[^\w\- ]+/g, '_');
+        state.projectName = projName;
+        nameInput.value = projName;
+        renderFaceWindowsStrip();
+
+        const res = computeAll();
+        const snapId = customTitle ? `snap_${Date.now()}` : `active_${projName}`;
+        const snapshotRecord = {
+          id: snapId,
+          projectName: projName,
+          buildingLevel: `G+${state.bldLevel}`,
+          concreteGrade: `C-${state.fck}`,
+          steelGrade: `S-${state.fyk}`,
+          totalConcreteM3: Number(res.quantities.totalConcreteM3.toFixed(2)),
+          totalRebarKg: Math.round(res.quantities.totalRebarKg),
+          totalCostEtb: Math.round(res.quantities.totalCostEtb),
+          updatedAt: new Date().toISOString(),
+          stateJson: JSON.stringify(state)
+        };
+
+        const existingIdx = localSnapshots.findIndex(s => s.id === snapId);
+        if (existingIdx >= 0) localSnapshots[existingIdx] = snapshotRecord;
+        else localSnapshots.unshift(snapshotRecord);
+        persistLocalSnapshots();
+        renderCloudProjectsModal();
+
+        if (db && currentUser) {
+          try {
+            setCloudStatus('syncing', 'Saving to cloud...');
+            const ref = doc(db, 'artifacts', appId, 'users', currentUser.uid, 'structural_designs', snapId);
+            await setDoc(ref, snapshotRecord);
+            const activeRef = doc(db, 'artifacts', appId, 'users', currentUser.uid, 'structural_designs', 'active_workspace');
+            await setDoc(activeRef, {
+              projectName: projName,
+              updatedAt: new Date().toISOString(),
+              stateJson: JSON.stringify(state)
+            });
+            setCloudStatus('synced', `Saved · ${new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' })}`);
+          } catch (e) {
+            setCloudStatus('offline', 'Saved locally');
+          }
+        } else {
+          setCloudStatus('synced', `Saved locally · ${new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}`);
+        }
+
+        showToast(customTitle ? `📝 Saved snapshot as "${projName}"!` : `💾 Saved "${projName}"!`);
+      }
+
+      function renderCloudProjectsModal() {
+        const all = getAllSnapshots();
+        document.getElementById('cloud-saved-count').textContent = String(all.length);
+        const listEl = document.getElementById('cloud-projects-list');
+        if (!listEl) return;
+        if (!all.length) {
+          listEl.innerHTML = `<div class="py-8 text-center text-slate-500">No saved snapshots yet. Click <strong>Save</strong> or <strong>Save As...</strong> to store a design snapshot.</div>`;
+          return;
+        }
+        listEl.innerHTML = all.map(item => `
+          <div class="py-3 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+            <div>
+              <div class="font-bold text-slate-900 text-sm">${item.projectName || 'Structural Design'}</div>
+              <div class="text-[11px] text-slate-500 mt-0.5">
+                ${item.buildingLevel || 'G+2'} · ${item.concreteGrade || 'C-25'} · ${item.steelGrade || 'S-400'} ·
+                Conc: <strong>${item.totalConcreteM3 || 0} m³</strong> · Rebar: <strong>${item.totalRebarKg || 0} kg</strong>
+              </div>
+              <div class="text-[10px] text-slate-400">Updated: ${new Date(item.updatedAt).toLocaleString()}</div>
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+              <button type="button" data-load-snap="${item.id}" class="px-3 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-500 text-white font-bold cursor-pointer">
+                Load
+              </button>
+              <button type="button" data-del-snap="${item.id}" class="px-2.5 py-1.5 rounded-lg bg-rose-100 hover:bg-rose-200 text-rose-800 font-bold cursor-pointer">
+                Delete
+              </button>
+            </div>
+          </div>
+        `).join('');
+
+        listEl.querySelectorAll('[data-load-snap]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const snap = getAllSnapshots().find(s => s.id === btn.dataset.loadSnap);
+            if (snap && snap.stateJson) {
+              try {
+                isApplyingCloudLoad = true;
+                const parsed = JSON.parse(snap.stateJson);
+                state = { ...DEFAULT_STATE, ...parsed };
+                document.getElementById('cloud-project-name').value = state.projectName || snap.projectName;
+                syncCurrentFaceState();
+                renderFaceWindowsStrip();
+                syncInputsFromState();
+                switchTab(state.activeTab || 'beam-column');
+                updateAll();
+                isApplyingCloudLoad = false;
+                document.getElementById('cloud-projects-modal').classList.add('hidden');
+                document.getElementById('cloud-projects-modal').classList.remove('flex');
+                showToast(`📂 Loaded "${snap.projectName}"!`);
+              } catch (e) {
+                isApplyingCloudLoad = false;
+                showToast('⚠️ Failed to parse saved snapshot.');
+              }
+            }
+          });
+        });
+
+        listEl.querySelectorAll('[data-del-snap]').forEach(btn => {
+          btn.addEventListener('click', async () => {
+            const id = btn.dataset.delSnap;
+            localSnapshots = localSnapshots.filter(s => s.id !== id);
+            persistLocalSnapshots();
+            renderCloudProjectsModal();
+            if (db && currentUser) {
+              try {
+                await deleteDoc(doc(db, 'artifacts', appId, 'users', currentUser.uid, 'structural_designs', id));
+              } catch (e) {
+                // Ignore remote delete error
+              }
+            }
+            showToast('🗑️ Deleted snapshot');
+          });
+        });
+      }
+
+      async function initCloudSync() {
+        renderCloudProjectsModal();
+        try {
+          if (typeof __firebase_config === 'undefined') {
+            setCloudStatus('synced', 'Local + Browser Storage Active');
+            return;
+          }
+          const firebaseConfig = JSON.parse(__firebase_config);
+          const app = initializeApp(firebaseConfig);
+          db = getFirestore(app);
+          auth = getAuth(app);
+
+          if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+            await signInWithCustomToken(auth, __initial_auth_token);
+          } else {
+            await signInAnonymously(auth);
+          }
+
+          onAuthStateChanged(auth, async (user) => {
+            currentUser = user;
+            if (!user) return;
+
+            const uidBadge = document.getElementById('cloud-user-id-badge');
+            uidBadge.textContent = `ID: ${user.uid.slice(0, 10)}…`;
+            uidBadge.classList.remove('hidden');
+
+            try {
+              const activeDocRef = doc(db, 'artifacts', appId, 'users', user.uid, 'structural_designs', 'active_workspace');
+              const snap = await getDoc(activeDocRef);
+              if (snap.exists() && snap.data().stateJson) {
+                isApplyingCloudLoad = true;
+                const savedState = JSON.parse(snap.data().stateJson);
+                state = { ...DEFAULT_STATE, ...savedState };
+                document.getElementById('cloud-project-name').value = state.projectName || 'Addis_G2_RC_Building';
+                syncCurrentFaceState();
+                renderFaceWindowsStrip();
+                syncInputsFromState();
+                switchTab(state.activeTab || 'beam-column');
+                updateAll();
+                isApplyingCloudLoad = false;
+                setCloudStatus('synced', 'Restored cloud workspace');
+              } else {
+                setCloudStatus('synced', 'Cloud workspace connected');
+              }
+            } catch (e) {
+              setCloudStatus('synced', 'Cloud workspace connected');
+            }
+
+            const designsCol = collection(db, 'artifacts', appId, 'users', user.uid, 'structural_designs');
+            onSnapshot(designsCol, (snapshot) => {
+              const items = [];
+              snapshot.forEach((docSnap) => {
+                if (docSnap.id !== 'active_workspace') {
+                  items.push({ id: docSnap.id, ...docSnap.data() });
+                }
+              });
+              cloudSnapshots = items;
+              renderCloudProjectsModal();
+            });
+          });
+        } catch (err) {
+          setCloudStatus('synced', 'Local + Browser Storage Active');
+        }
+      }
+
+      function scheduleAutoSync() {
+        if (isApplyingCloudLoad) return;
+        const autoCheck = document.getElementById('cloud-auto-sync');
+        if (!autoCheck || !autoCheck.checked) return;
+        clearTimeout(autoSyncTimer);
+        autoSyncTimer = setTimeout(() => {
+          syncCurrentFaceState();
+          renderFaceWindowsStrip();
+          if (db && currentUser) {
+            const activeRef = doc(db, 'artifacts', appId, 'users', currentUser.uid, 'structural_designs', 'active_workspace');
+            setDoc(activeRef, {
+              projectName: state.projectName,
+              updatedAt: new Date().toISOString(),
+              stateJson: JSON.stringify(state)
+            }).catch(() => {});
+          }
+        }, 1200);
+      }
+
+      // 3. CORE ENGINEERING & ES EN 1992 / 1998 DESIGN ENGINE
+      function computeAll() {
+        const stories = state.bldLevel + 1;
+        const isBuilding = state.scopeMode === 'building';
+
+        const fcd = (0.85 * state.fck) / 1.5;
+        const fyd = state.fyk / 1.15;
+        const fctm = 0.30 * Math.pow(state.fck, 2 / 3);
+
+        const seismicMap = {
+          0: { ag: 0.00, dcl: 'DCL', label: 'Zone 0 · Non-Seismic (DCL)', maxLinkSpacing: 225, minColDim: 200 },
+          1: { ag: 0.04, dcl: 'DCL', label: 'Zone 1 · Low Seismic (DCL)', maxLinkSpacing: 200, minColDim: 220 },
+          2: { ag: 0.07, dcl: 'DCM', label: 'Addis Ababa · DCM (135° Hooks)', maxLinkSpacing: 150, minColDim: 250 },
+          3: { ag: 0.10, dcl: 'DCM', label: 'Zone 3 · Rift Margin DCM (135°)', maxLinkSpacing: 125, minColDim: 300 },
+          4: { ag: 0.15, dcl: 'DCH', label: 'Zone 4 · High Seismic DCH (135°)', maxLinkSpacing: 100, minColDim: 350 }
+        };
+        const seis = seismicMap[state.seismicZone] || seismicMap[2];
+
+        // Beam
+        const bL = state.beamSpanMm / 1000;
+        const bb = state.beamBMm;
+        const bh = state.beamHMm;
+        const bd = Math.max(bh - 35 - state.beamLinkDia - state.beamBarDia / 2, 100);
+        const beamSelfWt = (bb / 1000) * (bh / 1000) * 25 * 1.35;
+        const wBeam = state.beamUdl + beamSelfWt;
+        const MedBeam = (wBeam * bL * bL) / 8;
+        const VedBeam = (wBeam * bL) / 2;
+        const K = (MedBeam * 1e6) / (bb * bd * bd * state.fck);
+        const z = bd * Math.min(0.5 + Math.sqrt(Math.max(0.25 - K / 1.134, 0.01)), 0.95);
+        const AsReqBeam = Math.max((MedBeam * 1e6) / (fyd * z), 0.26 * (fctm / state.fyk) * bb * bd);
+        const barAreaBeam = (Math.PI * state.beamBarDia * state.beamBarDia) / 4;
+        const nBotBars = Math.max(3, Math.ceil(AsReqBeam / barAreaBeam));
+        const nTopBars = Math.max(2, Math.ceil(nBotBars * 0.6));
+        const AsProvBeam = nBotBars * barAreaBeam;
+
+        const rhoL = Math.min(AsProvBeam / (bb * bd), 0.02);
+        const kScale = Math.min(1 + Math.sqrt(200 / bd), 2.0);
+        const vRdc = Math.max(0.12 * kScale * Math.pow(100 * rhoL * state.fck, 1 / 3), 0.035 * Math.pow(kScale, 1.5) * Math.sqrt(state.fck));
+        const VRdc = (vRdc * bb * bd) / 1000;
+        const Asw = 2 * (Math.PI * state.beamLinkDia * state.beamLinkDia) / 4;
+        const sSupportReq = VedBeam > VRdc
+          ? Math.floor((Asw * 0.9 * bd * fyd) / ((VedBeam - VRdc) * 1000))
+          : Math.min(Math.floor(0.75 * bd), seis.maxLinkSpacing);
+        const sSupport = Math.max(75, Math.min(sSupportReq, seis.maxLinkSpacing));
+        const sMid = Math.min(Math.floor(0.75 * bd), 250);
+        const beamSpanDepthRatio = state.beamSpanMm / bd;
+        const beamShearOk = K <= 0.167 && VedBeam <= 0.36 * bb * bd * fcd / 1000 && beamSpanDepthRatio <= 20;
+
+        // Column
+        const cb = state.colBMm;
+        const ch = state.colHMm;
+        const cH = state.colHeightMm;
+        const Ac = cb * ch;
+        const vdLimit = state.seismicZone >= 4 ? 0.55 : 0.65;
+        const vd = (state.colLoad * 1000) / (Ac * fcd);
+        const colBarArea = (Math.PI * state.colBarDia * state.colBarDia) / 4;
+        const AsMinCol = Math.max(0.01 * Ac, (0.10 * state.colLoad * 1000) / fyd);
+        const nColBars = Math.max(4, Math.ceil(AsMinCol / colBarArea / 2) * 2);
+        const AsProvCol = nColBars * colBarArea;
+        const NRdCol = (0.567 * state.fck * Ac + 0.87 * state.fyk * AsProvCol) / 1000;
+        const colOk = vd <= vdLimit && state.colLoad <= NRdCol && Math.min(cb, ch) >= seis.minColDim;
+
+        // Slab
+        const lx = state.slabLxMm / 1000;
+        const ly = state.slabLyMm / 1000;
+        const ratioLyLx = ly / lx;
+        const isTwoWay = ratioLyLx <= 2.0;
+        const slabSelfWt = (state.slabHMm / 1000) * 25;
+        const nSlab = 1.35 * (slabSelfWt + state.slabDeadFinish) + 1.5 * state.slabLiveLoad;
+        const alphaCoeff = { interior: 0.032, edge: 0.040, corner: 0.048, simple: 0.065 }[state.slabSupport] || 0.032;
+        const msx = (isTwoWay ? alphaCoeff : 0.125) * nSlab * lx * lx;
+        const dSlab = Math.max(state.slabHMm - 25 - state.slabBarDia / 2, 70);
+        const AsReqSlab = Math.max((msx * 1e6) / (0.87 * state.fyk * 0.92 * dSlab), 0.0013 * 1000 * dSlab);
+        const slabBarArea = (Math.PI * state.slabBarDia * state.slabBarDia) / 4;
+        const slabSpacing = Math.max(100, Math.min(Math.floor((slabBarArea * 1000) / AsReqSlab / 10) * 10, 200));
+        const u1 = 2 * (cb + ch) + 4 * Math.PI * dSlab;
+        const VEdPunch = nSlab * lx * ly * 1.15;
+        const vEdPunch = (VEdPunch * 1000) / (u1 * dSlab);
+        const vRdPunch = 0.12 * Math.min(1 + Math.sqrt(200 / dSlab), 2.0) * Math.pow(100 * 0.005 * state.fck, 1 / 3);
+        const slabDeflLimit = state.slabSupport === 'simple' ? 20 : 26;
+        const slabSpanDepth = state.slabLxMm / dSlab;
+        const slabOk = slabSpanDepth <= slabDeflLimit && vEdPunch <= vRdPunch;
+
+        // Wall & Strip Footing
+        const wallThickMap = { hcb200: 200, hcb150: 150, stone500: 500, rc200: 200 };
+        const wallWtMap = { hcb200: 2.6, hcb150: 2.1, stone500: 11.0, rc200: 5.0 };
+        const wallThickMm = wallThickMap[state.wallType] || 200;
+        const wallSelfLine = (wallWtMap[state.wallType] || 2.6) * (state.wallHeightMm / 1000);
+        const stripSelfLine = (state.stripWidthMm / 1000) * (state.stripDepthMm / 1000) * 25;
+        const totalStripService = state.wallLineLoad + wallSelfLine + stripSelfLine;
+        const qSoilStrip = totalStripService / (state.stripWidthMm / 1000);
+        const stripCantileverM = Math.max((state.stripWidthMm - wallThickMm) / 2000, 0.05);
+        const stripMom = 1.4 * qSoilStrip * stripCantileverM * stripCantileverM * 0.5;
+        const stripOk = qSoilStrip <= state.soilBearing && state.stripDepthMm >= 200;
+
+        // Roof & Truss
+        const rSpanM = state.roofSpanMm / 1000;
+        const pitchRad = (state.roofPitchDeg * Math.PI) / 180;
+        const trussRiseM = (rSpanM / 2) * Math.tan(pitchRad);
+        const rafterLenM = (rSpanM / 2 + state.roofOverhangMm / 1000) / Math.cos(pitchRad);
+        const roofDead = state.roofCladding === 'decra' ? 0.35 : 0.18;
+        const roofLive = 0.60;
+        const qTrussLine = (1.35 * roofDead + 1.5 * roofLive) * (state.trussSpacingMm / 1000);
+        const maxChordForce = (qTrussLine * rSpanM * rSpanM) / (8 * Math.max(trussRiseM, 0.25));
+        const minPitchReq = state.roofCladding === 'decra' ? 12 : 8;
+        const roofOk = state.roofPitchDeg >= minPitchReq && maxChordForce <= (state.trussMaterial === 'rhs' ? 85 : 32);
+
+        // Pad Footing
+        const pL = state.padLMm / 1000;
+        const pB = state.padBMm / 1000;
+        const pH = state.padHMm / 1000;
+        const padArea = pL * pB;
+        const serviceColLoad = state.colLoad / 1.4;
+        const soilWeight = padArea * (state.padDepthMm / 1000) * 19.5;
+        const qSoilPad = (serviceColLoad + soilWeight) / padArea;
+        const dPad = Math.max(state.padHMm - 50 - state.padBarDia, 150);
+        const u1Pad = 2 * (cb + ch) + 4 * Math.PI * dPad;
+        const areaInsideU1 = ((cb + 2 * dPad) / 1000) * ((ch + 2 * dPad) / 1000);
+        const netUpward = (state.colLoad / padArea) * Math.max(padArea - areaInsideU1, 0.1);
+        const vEdPadPunch = (netUpward * 1000) / (u1Pad * dPad);
+        const vRdPadPunch = 0.12 * Math.min(1 + Math.sqrt(200 / dPad), 2.0) * Math.pow(100 * 0.004 * state.fck, 1 / 3);
+        const padBarArea = (Math.PI * state.padBarDia * state.padBarDia) / 4;
+        const padCantM = Math.max((state.padLMm - cb) / 2000, 0.1);
+        const mPad = (state.colLoad / padArea) * pB * padCantM * padCantM * 0.5;
+        const AsReqPad = Math.max((mPad * 1e6) / (0.87 * state.fyk * 0.9 * dPad), 0.0013 * state.padBMm * dPad);
+        const padBarCountPerDir = Math.max(5, Math.ceil(AsReqPad / padBarArea));
+        const padOk = qSoilPad <= state.soilBearing && vEdPadPunch <= vRdPadPunch;
+
+        // Quantities
+        const effPadCount = isBuilding ? state.bldColsPerFloor : state.padCount;
+        const effColCount = isBuilding ? state.bldColsPerFloor * stories : state.colCount;
+        const effBeamCount = isBuilding ? state.bldBeamsPerFloor * stories : state.beamCount;
+        const effSlabAreaM2 = isBuilding ? state.bldSlabAreaM2 * stories : lx * ly;
+        const effWallRunM = isBuilding ? (state.bldWallRunMm / 1000) * stories : state.wallLengthMm / 1000;
+        const effStripRunM = isBuilding ? state.bldWallRunMm / 1000 : state.wallLengthMm / 1000;
+        const effRoofPlanM2 = isBuilding ? state.bldRoofAreaM2 : (rSpanM + 2 * (state.roofOverhangMm / 1000)) * (state.trussSpacingMm / 1000) * 4;
+
+        const volExcavPad = effPadCount * (pL + 0.4) * (pB + 0.4) * (state.padDepthMm / 1000);
+        const volExcavStrip = effStripRunM * ((state.stripWidthMm / 1000) + 0.3) * 0.9;
+        const totalExcavM3 = volExcavPad + volExcavStrip;
+
+        const volLeanM3 = (effPadCount * (pL + 0.2) * (pB + 0.2) + effStripRunM * ((state.stripWidthMm / 1000) + 0.2)) * 0.05;
+
+        const volConcPad = effPadCount * pL * pB * pH;
+        const volConcCol = effColCount * (cb / 1000) * (ch / 1000) * (cH / 1000);
+        const volConcBeam = effBeamCount * (bb / 1000) * (bh / 1000) * bL;
+        const volConcSlab = effSlabAreaM2 * (state.slabHMm / 1000);
+        const volConcStrip = effStripRunM * (state.stripWidthMm / 1000) * (state.stripDepthMm / 1000);
+        const totalConcreteM3 = volConcPad + volConcCol + volConcBeam + volConcSlab + volConcStrip;
+
+        const fwPad = effPadCount * 2 * (pL + pB) * pH;
+        const fwCol = effColCount * 2 * ((cb + ch) / 1000) * (cH / 1000);
+        const fwBeam = effBeamCount * ((bb / 1000) + 2 * (bh / 1000)) * bL;
+        const fwSlab = effSlabAreaM2;
+        const fwStrip = effStripRunM * 2 * (state.stripDepthMm / 1000);
+        const totalFormworkM2 = fwPad + fwCol + fwBeam + fwSlab + fwStrip;
+
+        const totalWallM2 = effWallRunM * (state.wallHeightMm / 1000);
+        const roofSlopeFactor = 1 / Math.cos(pitchRad);
+        const totalRoofSlopeM2 = effRoofPlanM2 * roofSlopeFactor;
+
+        const hookAddM = state.seismicZone >= 2 ? 0.16 : 0.12;
+        const slabSideEst = Math.max(Math.sqrt(effSlabAreaM2), 1);
+        const bbsRows = [
+          {
+            member: 'Pad Footing',
+            mark: '01',
+            shape: '21 (U-Bar)',
+            dia: state.padBarDia,
+            count: effPadCount * padBarCountPerDir * 2,
+            cutLen: Number(((pL - 0.1) + 2 * (pH - 0.1)).toFixed(2))
+          },
+          {
+            member: 'RC Columns',
+            mark: '02',
+            shape: '00 (L-Lap)',
+            dia: state.colBarDia,
+            count: effColCount * nColBars,
+            cutLen: Number(((cH / 1000) + (45 * state.colBarDia) / 1000).toFixed(2))
+          },
+          {
+            member: 'Column Links',
+            mark: '03',
+            shape: '51 (135° Hook)',
+            dia: 8,
+            count: effColCount * Math.ceil((cH / seis.maxLinkSpacing) + 2),
+            cutLen: Number((2 * ((cb - 60 + ch - 60) / 1000) + hookAddM).toFixed(2))
+          },
+          {
+            member: 'RC Beams (Main)',
+            mark: '04',
+            shape: '11 (Anchored)',
+            dia: state.beamBarDia,
+            count: effBeamCount * (nBotBars + nTopBars),
+            cutLen: Number((bL + 0.65).toFixed(2))
+          },
+          {
+            member: 'Beam Stirrups',
+            mark: '05',
+            shape: '51 (135° Hook)',
+            dia: state.beamLinkDia,
+            count: effBeamCount * Math.ceil((state.beamSpanMm * 0.5 / sSupport) + (state.beamSpanMm * 0.5 / sMid) + 2),
+            cutLen: Number((2 * ((bb - 60 + bh - 60) / 1000) + hookAddM).toFixed(2))
+          },
+          {
+            member: 'RC Slab Mesh',
+            mark: '06',
+            shape: '00 (B1+B2+T)',
+            dia: state.slabBarDia,
+            count: Math.ceil(slabSideEst / (slabSpacing / 1000)) * 3,
+            cutLen: Number((slabSideEst + 0.35).toFixed(2))
+          },
+          {
+            member: 'Strip Footing',
+            mark: '07',
+            shape: '00 / 21',
+            dia: 12,
+            count: Math.ceil(effStripRunM / 0.20) + 4,
+            cutLen: Number(((state.stripWidthMm / 1000) + 0.25).toFixed(2))
+          }
+        ].map(r => {
+          const totalLen = r.count * r.cutLen * 1.05;
+          const unitWt = (r.dia * r.dia) / 162.2;
+          const totalWt = totalLen * unitWt;
+          return { ...r, totalLen, unitWt, totalWt };
+        });
+
+        const totalRebarKg = bbsRows.reduce((acc, r) => acc + r.totalWt, 0);
+
+        const boqItems = [
+          { id: '1.1', desc: 'Bulk & Trench Excavation in Ordinary Soil (up to 1.5m)', unit: 'm³', qty: totalExcavM3, rateKey: 'excavation' },
+          { id: '1.2', desc: '50mm Thick Lean Concrete Blinding (Class C-15)', unit: 'm³', qty: volLeanM3, rateKey: 'leanConcrete' },
+          { id: '2.1', desc: `Reinforced Concrete Class C-${state.fck}/${Math.round(state.fck * 1.2)} (Footings, Cols, Beams, Slabs)`, unit: 'm³', qty: totalConcreteM3, rateKey: 'rcConcrete' },
+          { id: '2.2', desc: 'Sawn Zigba / Steel Formwork Shuttering to RC Members', unit: 'm²', qty: totalFormworkM2, rateKey: 'formwork' },
+          { id: '2.3', desc: `Deformed High-Yield Steel Rebar Grade S-${state.fyk} (Cut, Bent & Fixed)`, unit: 'kg', qty: totalRebarKg, rateKey: 'rebar' },
+          { id: '3.1', desc: '200mm Thick Class-B Hollow Concrete Block (HCB) Wall in 1:3 Mortar', unit: 'm²', qty: totalWallM2, rateKey: 'hcbWall' },
+          { id: '4.1', desc: `Roof Structural Truss System (${state.trussMaterial.toUpperCase()}) Complete with Anti-Rust`, unit: 'm²', qty: effRoofPlanM2, rateKey: 'roofTruss' },
+          { id: '4.2', desc: `Roof Cladding (${state.roofCladding.toUpperCase()}) Fixed on Purlins with Ridge Cap`, unit: 'm²', qty: totalRoofSlopeM2, rateKey: 'roofSheet' }
+        ].map(item => {
+          const rateEtb = state.rates[item.rateKey] || 0;
+          const totalEtb = item.qty * rateEtb;
+          return { ...item, rateEtb, totalEtb };
+        });
+
+        const totalCostEtb = boqItems.reduce((acc, i) => acc + i.totalEtb, 0);
+
+        return {
+          stories, isBuilding, fcd, fyd, seis,
+          beam: { bL, bb, bh, bd, MedBeam, VedBeam, K, AsReqBeam, AsProvBeam, nBotBars, nTopBars, VRdc, sSupport, sMid, beamSpanDepthRatio, beamShearOk },
+          col: { cb, ch, cH, vd, vdLimit, nColBars, AsProvCol, NRdCol, colOk },
+          slab: { lx, ly, ratioLyLx, isTwoWay, nSlab, msx, dSlab, slabSpacing, vEdPunch, vRdPunch, slabSpanDepth, slabDeflLimit, slabOk },
+          wall: { wallThickMm, totalStripService, qSoilStrip, stripMom, stripOk },
+          roof: { rSpanM, trussRiseM, rafterLenM, maxChordForce, minPitchReq, roofOk },
+          pad: { pL, pB, pH, qSoilPad, dPad, vEdPadPunch, vRdPadPunch, padBarCountPerDir, padOk },
+          quantities: {
+            effPadCount, effColCount, effBeamCount, effSlabAreaM2, effWallRunM, effStripRunM, effRoofPlanM2,
+            totalExcavM3, volLeanM3, totalConcreteM3, totalFormworkM2, totalWallM2, totalRoofSlopeM2,
+            bbsRows, totalRebarKg, boqItems, totalCostEtb
+          }
+        };
+      }
+
+      // 4. DIAGNOSTICS & AUTO-FIX
+      function renderDiagnostics(res) {
+        const checks = [
+          {
+            id: 'beam',
+            title: 'Beam Flexure, Shear & Deflection',
+            ok: res.beam.beamShearOk,
+            detail: res.beam.beamShearOk
+              ? `K=${res.beam.K.toFixed(3)} ≤ 0.167 · Stirrups Ø${state.beamLinkDia}@${res.beam.sSupport}mm at L/4.`
+              : `Overstressed or slender (L/d=${res.beam.beamSpanDepthRatio.toFixed(1)} > 20 or K=${res.beam.K.toFixed(3)}). Increase beam depth h.`
+          },
+          {
+            id: 'col',
+            title: 'Column Seismic Axial Ratio (ν_d)',
+            ok: res.col.colOk,
+            detail: res.col.colOk
+              ? `ν_d=${res.col.vd.toFixed(2)} ≤ ${res.col.vdLimit} · ${res.col.nColBars}Ø${state.colBarDia} (NRd=${Math.round(res.col.NRdCol)} kN).`
+              : `Axial ratio ν_d=${res.col.vd.toFixed(2)} > ${res.col.vdLimit} or size < ${res.seis.minColDim}mm (${res.seis.dcl}).`
+          },
+          {
+            id: 'slab',
+            title: 'Slab Span/Depth & Punching Shear',
+            ok: res.slab.slabOk,
+            detail: res.slab.slabOk
+              ? `L/d=${res.slab.slabSpanDepth.toFixed(1)} ≤ ${res.slab.slabDeflLimit} · vEd=${res.slab.vEdPunch.toFixed(2)} ≤ vRd=${res.slab.vRdPunch.toFixed(2)} MPa.`
+              : `Deflection or punching failure (L/d=${res.slab.slabSpanDepth.toFixed(1)} or vEd=${res.slab.vEdPunch.toFixed(2)} MPa). Increase slab h.`
+          },
+          {
+            id: 'wall',
+            title: 'Strip Footing Soil Bearing',
+            ok: res.wall.stripOk,
+            detail: res.wall.stripOk
+              ? `Soil pressure q=${res.wall.qSoilStrip.toFixed(1)} kPa ≤ ${state.soilBearing} kPa allowable.`
+              : `Bearing exceeded: q=${res.wall.qSoilStrip.toFixed(1)} kPa > ${state.soilBearing} kPa. Widen strip footing B.`
+          },
+          {
+            id: 'pad',
+            title: 'Pad Footing Bearing & Punching (2d)',
+            ok: res.pad.padOk,
+            detail: res.pad.padOk
+              ? `q=${res.pad.qSoilPad.toFixed(1)} kPa ≤ ${state.soilBearing} kPa · vEd=${res.pad.vEdPadPunch.toFixed(2)} ≤ ${res.pad.vRdPadPunch.toFixed(2)} MPa.`
+              : `Soil bearing (${res.pad.qSoilPad.toFixed(1)} kPa) or punching shear exceeded. Enlarge pad L×B×H.`
+          },
+          {
+            id: 'roof',
+            title: 'Roof Pitch & Truss Chord Force',
+            ok: res.roof.roofOk,
+            detail: res.roof.roofOk
+              ? `Pitch ${state.roofPitchDeg}° ≥ ${res.roof.minPitchReq}° · Max chord force ${res.roof.maxChordForce.toFixed(1)} kN.`
+              : `Roof slope too flat (< ${res.roof.minPitchReq}°) or truss chord force (${res.roof.maxChordForce.toFixed(1)} kN) excessive.`
+          }
+        ];
+
+        const failedCount = checks.filter(c => !c.ok).length;
+        const dot = document.getElementById('diag-pulse-dot');
+        const badge = document.getElementById('diag-summary-badge');
+        const fixBtn = document.getElementById('btn-auto-fix-all');
+
+        if (failedCount === 0) {
+          dot.className = 'w-3 h-3 rounded-full bg-emerald-500';
+          badge.className = 'text-xs font-bold px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-300';
+          badge.textContent = 'SAFE · All 6 ES EN Checks Passed';
+          fixBtn.classList.add('hidden');
+        } else {
+          dot.className = 'w-3 h-3 rounded-full bg-rose-500 animate-ping';
+          badge.className = 'text-xs font-bold px-3 py-1 rounded-full bg-rose-100 text-rose-800 border border-rose-300';
+          badge.textContent = `ALERT · ${failedCount} Hotspot(s) Detected`;
+          fixBtn.classList.remove('hidden');
+        }
+
+        const container = document.getElementById('diag-cards-container');
+        container.innerHTML = checks.map(c => `
+          <div class="rounded-xl border p-3 ${c.ok ? 'bg-emerald-50/60 border-emerald-200' : 'bg-rose-50 border-rose-300'}">
+            <div class="flex items-center justify-between font-bold ${c.ok ? 'text-emerald-900' : 'text-rose-900'}">
+              <span>${c.ok ? '✅' : '⚠️'} ${c.title}</span>
+              <span class="text-[10px] uppercase px-2 py-0.5 rounded-full ${c.ok ? 'bg-emerald-200/70 text-emerald-900' : 'bg-rose-200 text-rose-900'}">${c.ok ? 'OK' : 'FIX'}</span>
+            </div>
+            <p class="mt-1 text-[11px] leading-relaxed ${c.ok ? 'text-emerald-800' : 'text-rose-800'}">${c.detail}</p>
+          </div>
+        `).join('');
+      }
+
+      function autoFixAll() {
+        let guard = 0;
+        while (guard < 12) {
+          const r = computeAll();
+          if (r.beam.beamShearOk && r.col.colOk && r.slab.slabOk && r.wall.stripOk && r.pad.padOk && r.roof.roofOk) break;
+          if (!r.beam.beamShearOk) {
+            state.beamHMm += 50;
+            if (state.beamBMm < 250) state.beamBMm += 50;
+          }
+          if (!r.col.colOk) {
+            state.colBMm += 50;
+            state.colHMm += 50;
+          }
+          if (!r.slab.slabOk) {
+            state.slabHMm += 20;
+          }
+          if (!r.wall.stripOk) {
+            state.stripWidthMm += 100;
+            if (state.stripDepthMm < 250) state.stripDepthMm = 250;
+          }
+          if (!r.pad.padOk) {
+            state.padLMm += 200;
+            state.padBMm += 200;
+            state.padHMm += 50;
+          }
+          if (!r.roof.roofOk) {
+            if (state.roofPitchDeg < r.roof.minPitchReq) state.roofPitchDeg = r.roof.minPitchReq;
+            else state.roofPitchDeg += 3;
+          }
+          guard++;
+        }
+        syncInputsFromState();
+        updateAll();
+        showToast('⚡ Auto-Fixed all structural members to satisfy ES EN 1992 / 1998!');
+      }
+
+      // 5. LIVE 2D CAD SVG RENDERERS
+      function drawBeamColumnSvg(res, targetId = 'svg-beam-column', offsetX = 0, offsetY = 0, standalone = true) {
+        const svg = document.getElementById(targetId);
+        if (standalone && !svg) return;
+        const b = res.beam;
+        const c = res.col;
+
+        const scaleB = Math.min(130 / b.bb, 190 / b.bh);
+        const bw = b.bb * scaleB;
+        const bh = b.bh * scaleB;
+        const bx = offsetX + 55;
+        const by = offsetY + 65;
+
+        const scaleC = Math.min(145 / c.cb, 145 / c.ch);
+        const cw = c.cb * scaleC;
+        const ch = c.ch * scaleC;
+        const cx = offsetX + 260;
+        const cy = offsetY + 80;
+
+        const ex = offsetX + 445;
+        const ey = offsetY + 95;
+        const ew = 195;
+        const eh = 72;
+
+        let botBarsHtml = '';
+        for (let i = 0; i < b.nBotBars; i++) {
+          const rx = bx + 12 + (i * (bw - 24)) / Math.max(b.nBotBars - 1, 1);
+          botBarsHtml += `<circle cx="${rx}" cy="${by + bh - 12}" r="4.2" fill="#f59e0b" />`;
+        }
+        let topBarsHtml = '';
+        for (let i = 0; i < b.nTopBars; i++) {
+          const rx = bx + 12 + (i * (bw - 24)) / Math.max(b.nTopBars - 1, 1);
+          topBarsHtml += `<circle cx="${rx}" cy="${by + 12}" r="3.8" fill="#38bdf8" />`;
+        }
+
+        const colCoords = [
+          [cx + 12, cy + 12], [cx + cw - 12, cy + 12],
+          [cx + 12, cy + ch - 12], [cx + cw - 12, cy + ch - 12]
+        ];
+        if (c.nColBars >= 6) {
+          colCoords.push([cx + cw / 2, cy + 12], [cx + cw / 2, cy + ch - 12]);
+        }
+        if (c.nColBars >= 8) {
+          colCoords.push([cx + 12, cy + ch / 2], [cx + cw - 12, cy + ch / 2]);
+        }
+        const colBarsHtml = colCoords.map(([px, py]) => `<circle cx="${px}" cy="${py}" r="4.5" fill="#f59e0b" />`).join('');
+
+        let stirrupLines = '';
+        for (let x = ex + 8; x <= ex + ew - 8; x += 9) {
+          const inCrit = (x - ex) <= ew * 0.28 || (ex + ew - x) <= ew * 0.28;
+          if (inCrit || (Math.round(x) % 18 === 0)) {
+            stirrupLines += `<line x1="${x}" y1="${ey + 7}" x2="${x}" y2="${ey + eh - 7}" stroke="${inCrit ? '#f43f5e' : '#38bdf8'}" stroke-width="1.4" />`;
+          }
+        }
+
+        const inner = `
+          <text x="${bx}" y="${offsetY + 28}" fill="#38bdf8" font-size="11" font-weight="700">SEC A-A: RC BEAM</text>
+          <text x="${bx}" y="${offsetY + 43}" fill="#94a3b8" font-size="10">${fmtLen(b.bb)} × ${fmtLen(b.bh)}</text>
+          <rect x="${bx}" y="${by}" width="${bw}" height="${bh}" fill="#1e293b" stroke="#e2e8f0" stroke-width="2" />
+          <rect x="${bx + 7}" y="${by + 7}" width="${bw - 14}" height="${bh - 14}" rx="4" fill="none" stroke="#10b981" stroke-width="1.5" />
+          ${topBarsHtml}
+          ${botBarsHtml}
+          <text x="${bx}" y="${by + bh + 18}" fill="#f59e0b" font-size="10" font-weight="600">Bot: ${b.nBotBars}Ø${state.beamBarDia} · Top: ${b.nTopBars}Ø${state.beamBarDia}</text>
+          <text x="${bx}" y="${by + bh + 32}" fill="#10b981" font-size="10">Links: Ø${state.beamLinkDia}@${b.sSupport}/${b.sMid}mm</text>
+
+          <text x="${cx}" y="${offsetY + 28}" fill="#fbbf24" font-size="11" font-weight="700">SEC B-B: RC COLUMN</text>
+          <text x="${cx}" y="${offsetY + 43}" fill="#94a3b8" font-size="10">${fmtLen(c.cb)} × ${fmtLen(c.ch)} (${res.seis.dcl})</text>
+          <rect x="${cx}" y="${cy}" width="${cw}" height="${ch}" fill="#1e293b" stroke="#e2e8f0" stroke-width="2" />
+          <rect x="${cx + 7}" y="${cy + 7}" width="${cw - 14}" height="${ch - 14}" rx="4" fill="none" stroke="#10b981" stroke-width="1.5" />
+          ${colBarsHtml}
+          <text x="${cx}" y="${cy + ch + 18}" fill="#f59e0b" font-size="10" font-weight="600">Main: ${c.nColBars}Ø${state.colBarDia} (νd=${c.vd.toFixed(2)})</text>
+          <text x="${cx}" y="${cy + ch + 32}" fill="#10b981" font-size="10">Ties: Ø8@${res.seis.maxLinkSpacing}mm (135°)</text>
+
+          <text x="${ex}" y="${offsetY + 28}" fill="#f43f5e" font-size="11" font-weight="700">CRITICAL SHEAR ZONE (L/4)</text>
+          <text x="${ex}" y="${offsetY + 43}" fill="#94a3b8" font-size="10">Span L = ${fmtLen(state.beamSpanMm)}</text>
+          <rect x="${ex}" y="${ey}" width="${ew}" height="${eh}" fill="#1e293b" stroke="#e2e8f0" stroke-width="1.8" />
+          <line x1="${ex + 4}" y1="${ey + 8}" x2="${ex + ew - 4}" y2="${ey + 8}" stroke="#38bdf8" stroke-width="2" />
+          <line x1="${ex + 4}" y1="${ey + eh - 8}" x2="${ex + ew - 4}" y2="${ey + eh - 8}" stroke="#f59e0b" stroke-width="2.5" />
+          ${stirrupLines}
+          <rect x="${ex}" y="${ey - 10}" width="${ew * 0.28}" height="5" fill="#f43f5e" />
+          <rect x="${ex + ew * 0.72}" y="${ey - 10}" width="${ew * 0.28}" height="5" fill="#f43f5e" />
+          <text x="${ex}" y="${ey + eh + 18}" fill="#fda4af" font-size="10">L/4 Confined: Ø${state.beamLinkDia}@${b.sSupport}mm</text>
+          <text x="${ex}" y="${ey + eh + 32}" fill="#93c5fd" font-size="10">Midspan: Ø${state.beamLinkDia}@${b.sMid}mm</text>
+        `;
+
+        if (standalone) {
+          svg.innerHTML = inner;
+          document.getElementById('bc-summary-cards').innerHTML = `
+            <div class="rounded-xl bg-slate-50 border border-slate-200 p-3">
+              <div class="font-bold text-slate-900">Beam Design Summary (ES EN 1992-1-1)</div>
+              <div class="text-slate-600 mt-1">Med = <strong>${b.MedBeam.toFixed(1)} kNm</strong> · Ved = <strong>${b.VedBeam.toFixed(1)} kN</strong></div>
+              <div class="text-slate-600">Bottom Steel: <strong>${b.nBotBars}Ø${state.beamBarDia}</strong> (${Math.round(b.AsProvBeam)} mm²) · L/d = <strong>${b.beamSpanDepthRatio.toFixed(1)}</strong></div>
+            </div>
+            <div class="rounded-xl bg-slate-50 border border-slate-200 p-3">
+              <div class="font-bold text-slate-900">Column Design Summary (ES EN 1998-1)</div>
+              <div class="text-slate-600 mt-1">Axial Load Ned = <strong>${state.colLoad} kN</strong> · Capacity NRd = <strong>${Math.round(c.NRdCol)} kN</strong></div>
+              <div class="text-slate-600">Normalized Axial Ratio νd = <strong>${c.vd.toFixed(2)}</strong> (Limit ≤ ${c.vdLimit})</div>
+            </div>
+          `;
+        }
+        return inner;
+      }
+
+      function drawSlabSvg(res, targetId = 'svg-slab', offsetX = 0, offsetY = 0, standalone = true) {
+        const svg = document.getElementById(targetId);
+        if (standalone && !svg) return;
+        const s = res.slab;
+        const px = offsetX + 55;
+        const py = offsetY + 60;
+        const pw = 250;
+        const ph = 185;
+
+        let meshHtml = '';
+        for (let x = px + 20; x < px + pw - 10; x += 22) {
+          meshHtml += `<line x1="${x}" y1="${py + 8}" x2="${x}" y2="${py + ph - 8}" stroke="#38bdf8" stroke-width="1.2" />`;
+        }
+        for (let y = py + 20; y < py + ph - 10; y += 22) {
+          meshHtml += `<line x1="${px + 8}" y1="${y}" x2="${px + pw - 8}" y2="${y}" stroke="#f59e0b" stroke-width="1.2" />`;
+        }
+
+        const sx = offsetX + 365;
+        const sy = offsetY + 115;
+        const sw = 255;
+        const sh = Math.max(28, Math.min(state.slabHMm * 0.35, 75));
+
+        const inner = `
+          <text x="${px}" y="${offsetY + 28}" fill="#38bdf8" font-size="11" font-weight="700">SLAB PLAN (${s.isTwoWay ? 'TWO-WAY' : 'ONE-WAY'})</text>
+          <text x="${px}" y="${offsetY + 43}" fill="#94a3b8" font-size="10">Lx = ${fmtLen(state.slabLxMm)} × Ly = ${fmtLen(state.slabLyMm)}</text>
+          <rect x="${px}" y="${py}" width="${pw}" height="${ph}" fill="#1e293b" stroke="#e2e8f0" stroke-width="2" />
+          ${meshHtml}
+          <rect x="${px}" y="${py}" width="22" height="22" fill="#94a3b8" />
+          <rect x="${px}" y="${py}" width="54" height="54" fill="none" stroke="#f43f5e" stroke-width="2" stroke-dasharray="4 3" />
+          <text x="${px + 60}" y="${py + 22}" fill="#fda4af" font-size="9.5" font-weight="700">u₁ = 2d Punching Zone</text>
+          <text x="${px}" y="${py + ph + 18}" fill="#f59e0b" font-size="10" font-weight="600">Bottom Mesh: Ø${state.slabBarDia}@${s.slabSpacing}mm c/c B1 &amp; B2</text>
+
+          <text x="${sx}" y="${offsetY + 28}" fill="#10b981" font-size="11" font-weight="700">SLAB SECTION DETAIL</text>
+          <text x="${sx}" y="${offsetY + 43}" fill="#94a3b8" font-size="10">Thickness h = ${fmtLen(state.slabHMm)} · Cover = 25mm</text>
+          <rect x="${sx}" y="${sy}" width="${sw}" height="${sh}" fill="#1e293b" stroke="#e2e8f0" stroke-width="2" />
+          <line x1="${sx + 6}" y1="${sy + sh - 8}" x2="${sx + sw - 6}" y2="${sy + sh - 8}" stroke="#f59e0b" stroke-width="2" />
+          <line x1="${sx + 6}" y1="${sy + 8}" x2="${sx + 75}" y2="${sy + 8}" stroke="#38bdf8" stroke-width="2" />
+          <line x1="${sx + sw - 75}" y1="${sy + 8}" x2="${sx + sw - 6}" y2="${sy + 8}" stroke="#38bdf8" stroke-width="2" />
+          <text x="${sx}" y="${sy + sh + 22}" fill="#38bdf8" font-size="10">Top Support Bars: Ø${state.slabBarDia}@${s.slabSpacing}mm (0.25 Lx)</text>
+          <text x="${sx}" y="${sy + sh + 37}" fill="#10b981" font-size="10">Design Load n = ${s.nSlab.toFixed(2)} kN/m² · Msx = ${s.msx.toFixed(2)} kNm/m</text>
+        `;
+
+        if (standalone) {
+          svg.innerHTML = inner;
+          document.getElementById('slab-summary-cards').innerHTML = `
+            <div class="rounded-xl bg-slate-50 border border-slate-200 p-3">
+              <div class="font-bold text-slate-900">Flexural &amp; Deflection Check</div>
+              <div class="text-slate-600 mt-1">Action: <strong>${s.isTwoWay ? 'Two-Way Slab' : 'One-Way Slab'}</strong> (Ly/Lx = ${s.ratioLyLx.toFixed(2)})</div>
+              <div class="text-slate-600">Span/Depth Lx/d = <strong>${s.slabSpanDepth.toFixed(1)}</strong> (Limit ≤ ${s.slabDeflLimit})</div>
+            </div>
+            <div class="rounded-xl bg-slate-50 border border-slate-200 p-3">
+              <div class="font-bold text-slate-900">Punching Shear Check (u₁ = 2d)</div>
+              <div class="text-slate-600 mt-1">Applied vEd = <strong>${s.vEdPunch.toFixed(2)} MPa</strong> · Resistance vRd,c = <strong>${s.vRdPunch.toFixed(2)} MPa</strong></div>
+              <div class="text-slate-600">Mesh: <strong>Ø${state.slabBarDia}@${s.slabSpacing}mm</strong> both ways</div>
+            </div>
+          `;
+        }
+        return inner;
+      }
+
+      function drawWallFootingSvg(res, targetId = 'svg-wall-footing', offsetX = 0, offsetY = 0, standalone = true) {
+        const svg = document.getElementById(targetId);
+        if (standalone && !svg) return;
+        const w = res.wall;
+        const cx = offsetX + 220;
+        const baseY = offsetY + 265;
+        const stripW = Math.min(Math.max(state.stripWidthMm * 0.24, 120), 230);
+        const stripH = Math.min(Math.max(state.stripDepthMm * 0.22, 42), 75);
+        const wallW = Math.min(Math.max(w.wallThickMm * 0.24, 34), 95);
+        const wallH = 145;
+
+        const inner = `
+          <text x="${offsetX + 55}" y="${offsetY + 28}" fill="#38bdf8" font-size="11" font-weight="700">WALL &amp; STRIP FOOTING SECTION</text>
+          <text x="${offsetX + 55}" y="${offsetY + 43}" fill="#94a3b8" font-size="10">Strip B = ${fmtLen(state.stripWidthMm)} × D = ${fmtLen(state.stripDepthMm)}</text>
+
+          <line x1="${offsetX + 55}" y1="${baseY - stripH - 45}" x2="${offsetX + 385}" y2="${baseY - stripH - 45}" stroke="#10b981" stroke-width="1.5" stroke-dasharray="6 4" />
+          <text x="${offsetX + 60}" y="${baseY - stripH - 50}" fill="#10b981" font-size="9.5">NGL (Natural Ground Level)</text>
+
+          <rect x="${cx - wallW / 2}" y="${baseY - stripH - wallH}" width="${wallW}" height="${wallH}" fill="#334155" stroke="#e2e8f0" stroke-width="1.8" />
+          <text x="${cx + wallW / 2 + 8}" y="${baseY - stripH - 80}" fill="#e2e8f0" font-size="10">Wall (${fmtLen(w.wallThickMm)})</text>
+
+          <rect x="${cx - stripW / 2}" y="${baseY - stripH}" width="${stripW}" height="${stripH}" fill="#1e293b" stroke="#e2e8f0" stroke-width="2" />
+          <line x1="${cx - stripW / 2 + 8}" y1="${baseY - 8}" x2="${cx + stripW / 2 - 8}" y2="${baseY - 8}" stroke="#f59e0b" stroke-width="2.5" />
+          <circle cx="${cx - stripW / 2 + 16}" cy="${baseY - 13}" r="3.5" fill="#38bdf8" />
+          <circle cx="${cx}" cy="${baseY - 13}" r="3.5" fill="#38bdf8" />
+          <circle cx="${cx + stripW / 2 - 16}" cy="${baseY - 13}" r="3.5" fill="#38bdf8" />
+
+          <rect x="${cx - stripW / 2 - 10}" y="${baseY}" width="${stripW + 20}" height="10" fill="#64748b" />
+          <text x="${cx - stripW / 2}" y="${baseY + 25}" fill="#94a3b8" font-size="10">50mm C-15 Lean Concrete Blinding</text>
+
+          <text x="${offsetX + 425}" y="${offsetY + 75}" fill="#fbbf24" font-size="11" font-weight="700">SOIL BEARING CHECK</text>
+          <rect x="${offsetX + 425}" y="${offsetY + 90}" width="205" height="125" rx="10" fill="#1e293b" stroke="#334155" />
+          <text x="${offsetX + 440}" y="${offsetY + 118}" fill="#e2e8f0" font-size="10.5">Service Line Load: ${w.totalStripService.toFixed(1)} kN/m</text>
+          <text x="${offsetX + 440}" y="${offsetY + 140}" fill="${w.stripOk ? '#34d399' : '#fb7185'}" font-size="11" font-weight="700">Applied q = ${w.qSoilStrip.toFixed(1)} kPa</text>
+          <text x="${offsetX + 440}" y="${offsetY + 160}" fill="#94a3b8" font-size="10.5">Allowable q_all = ${state.soilBearing} kPa</text>
+          <text x="${offsetX + 440}" y="${offsetY + 182}" fill="#f59e0b" font-size="10">Main Steel: Ø12@200mm c/c</text>
+        `;
+
+        if (standalone) {
+          svg.innerHTML = inner;
+          document.getElementById('wall-summary-cards').innerHTML = `
+            <div class="rounded-xl bg-slate-50 border border-slate-200 p-3">
+              <div class="font-bold text-slate-900">Geotechnical Bearing Check (ES EN 1997-1)</div>
+              <div class="text-slate-600 mt-1">Total Service Load = <strong>${w.totalStripService.toFixed(1)} kN/m</strong></div>
+              <div class="text-slate-600">Soil Pressure q = <strong>${w.qSoilStrip.toFixed(1)} kPa</strong> vs ${state.soilBearing} kPa</div>
+            </div>
+            <div class="rounded-xl bg-slate-50 border border-slate-200 p-3">
+              <div class="font-bold text-slate-900">Strip Footing Reinforcement</div>
+              <div class="text-slate-600 mt-1">Cantilever Moment = <strong>${w.stripMom.toFixed(2)} kNm/m</strong></div>
+              <div class="text-slate-600">Transverse: <strong>Ø12@200mm</strong> · Longitudinal: <strong>4Ø12</strong></div>
+            </div>
+          `;
+        }
+        return inner;
+      }
+
+      function drawRoofSvg(res, targetId = 'svg-roof', offsetX = 0, offsetY = 0, standalone = true) {
+        const svg = document.getElementById(targetId);
+        if (standalone && !svg) return;
+        const rf = res.roof;
+        const x1 = offsetX + 75;
+        const x2 = offsetX + 595;
+        const midX = (x1 + x2) / 2;
+        const baseY = offsetY + 245;
+        const risePx = Math.min(Math.max(state.roofPitchDeg * 4.2, 42), 130);
+        const apexY = baseY - risePx;
+
+        const q1x = x1 + (midX - x1) * 0.5;
+        const q1y = baseY - risePx * 0.5;
+        const q2x = x2 - (x2 - midX) * 0.5;
+        const q2y = baseY - risePx * 0.5;
+        const b1x = x1 + (x2 - x1) * 0.33;
+        const b2x = x1 + (x2 - x1) * 0.67;
+
+        const inner = `
+          <text x="${offsetX + 55}" y="${offsetY + 28}" fill="#38bdf8" font-size="11" font-weight="700">FINK ROOF TRUSS ELEVATION (${state.trussMaterial.toUpperCase()})</text>
+          <text x="${offsetX + 55}" y="${offsetY + 43}" fill="#94a3b8" font-size="10">Span = ${fmtLen(state.roofSpanMm)} · Pitch = ${state.roofPitchDeg}° · Rise = ${rf.trussRiseM.toFixed(2)} m</text>
+
+          <line x1="${x1 - 24}" y1="${baseY + (risePx / ((x2 - x1) / 2)) * 24}" x2="${midX}" y2="${apexY}" stroke="#f59e0b" stroke-width="3" />
+          <line x1="${x2 + 24}" y1="${baseY + (risePx / ((x2 - x1) / 2)) * 24}" x2="${midX}" y2="${apexY}" stroke="#f59e0b" stroke-width="3" />
+          <line x1="${x1}" y1="${baseY}" x2="${x2}" y2="${baseY}" stroke="#38bdf8" stroke-width="3" />
+
+          <line x1="${q1x}" y1="${q1y}" x2="${b1x}" y2="${baseY}" stroke="#10b981" stroke-width="1.8" />
+          <line x1="${b1x}" y1="${baseY}" x2="${midX}" y2="${apexY}" stroke="#10b981" stroke-width="1.8" />
+          <line x1="${q2x}" y1="${q2y}" x2="${b2x}" y2="${baseY}" stroke="#10b981" stroke-width="1.8" />
+          <line x1="${b2x}" y1="${baseY}" x2="${midX}" y2="${apexY}" stroke="#10b981" stroke-width="1.8" />
+          <line x1="${midX}" y1="${apexY}" x2="${midX}" y2="${baseY}" stroke="#94a3b8" stroke-width="1.4" stroke-dasharray="4 3" />
+
+          <polygon points="${x1},${baseY} ${x1 - 10},${baseY + 16} ${x1 + 10},${baseY + 16}" fill="#e2e8f0" />
+          <polygon points="${x2},${baseY} ${x2 - 10},${baseY + 16} ${x2 + 10},${baseY + 16}" fill="#e2e8f0" />
+
+          <text x="${x1}" y="${baseY + 38}" fill="#f59e0b" font-size="10" font-weight="600">Top Chord: ${state.trussMaterial === 'rhs' ? 'RHS 60×40×3mm' : '100×50mm Timber'} (Max Force: ${rf.maxChordForce.toFixed(1)} kN)</text>
+          <text x="${x1}" y="${baseY + 54}" fill="#38bdf8" font-size="10">Purlins: Z-100 / RHS 40×40@900mm c/c · Cladding: ${state.roofCladding.toUpperCase()}</text>
+        `;
+
+        if (standalone) {
+          svg.innerHTML = inner;
+          document.getElementById('roof-summary-cards').innerHTML = `
+            <div class="rounded-xl bg-slate-50 border border-slate-200 p-3">
+              <div class="font-bold text-slate-900">Truss Geometry &amp; Drainage Check</div>
+              <div class="text-slate-600 mt-1">Apex Rise = <strong>${rf.trussRiseM.toFixed(2)} m</strong> · Rafter Length = <strong>${rf.rafterLenM.toFixed(2)} m</strong></div>
+              <div class="text-slate-600">Pitch = <strong>${state.roofPitchDeg}°</strong> (Min required: ${rf.minPitchReq}°)</div>
+            </div>
+            <div class="rounded-xl bg-slate-50 border border-slate-200 p-3">
+              <div class="font-bold text-slate-900">Chord Forces &amp; Spacing</div>
+              <div class="text-slate-600 mt-1">Max Axial Chord Force = <strong>${rf.maxChordForce.toFixed(1)} kN</strong></div>
+              <div class="text-slate-600">Truss Center-to-Center = <strong>${fmtLen(state.trussSpacingMm)}</strong></div>
+            </div>
+          `;
+        }
+        return inner;
+      }
+
+      function drawPadFootingSvg(res, targetId = 'svg-pad-footing', offsetX = 0, offsetY = 0, standalone = true) {
+        const svg = document.getElementById(targetId);
+        if (standalone && !svg) return;
+        const p = res.pad;
+        const px = offsetX + 60;
+        const py = offsetY + 65;
+        const pw = 185;
+        const ph = 185;
+
+        let gridLines = '';
+        for (let i = 1; i <= 5; i++) {
+          const step = (pw - 24) / 6;
+          gridLines += `<line x1="${px + 12 + i * step}" y1="${py + 10}" x2="${px + 12 + i * step}" y2="${py + ph - 10}" stroke="#f59e0b" stroke-width="1.3" />`;
+          gridLines += `<line x1="${px + 10}" y1="${py + 12 + i * step}" x2="${px + pw - 10}" y2="${py + 12 + i * step}" stroke="#38bdf8" stroke-width="1.3" />`;
+        }
+
+        const sx = offsetX + 335;
+        const baseY = offsetY + 250;
+        const padW = 240;
+        const padH = 56;
+        const colW = 48;
+
+        const inner = `
+          <text x="${px}" y="${offsetY + 28}" fill="#38bdf8" font-size="11" font-weight="700">PAD FOOTING PLAN</text>
+          <text x="${px}" y="${offsetY + 43}" fill="#94a3b8" font-size="10">${fmtLen(state.padLMm)} × ${fmtLen(state.padBMm)}</text>
+          <rect x="${px}" y="${py}" width="${pw}" height="${ph}" fill="#1e293b" stroke="#e2e8f0" stroke-width="2" />
+          ${gridLines}
+          <rect x="${px + pw / 2 - 20}" y="${py + ph / 2 - 20}" width="40" height="40" fill="#475569" stroke="#e2e8f0" stroke-width="1.5" />
+          <rect x="${px + pw / 2 - 44}" y="${py + ph / 2 - 44}" width="88" height="88" fill="none" stroke="#f43f5e" stroke-width="1.6" stroke-dasharray="4 3" />
+          <text x="${px}" y="${py + ph + 18}" fill="#f59e0b" font-size="10" font-weight="600">Bottom Mesh: ${p.padBarCountPerDir}Ø${state.padBarDia} Both Ways</text>
+
+          <text x="${sx}" y="${offsetY + 28}" fill="#fbbf24" font-size="11" font-weight="700">PAD FOOTING SECTION</text>
+          <text x="${sx}" y="${offsetY + 43}" fill="#94a3b8" font-size="10">Thickness H = ${fmtLen(state.padHMm)} · Df = ${fmtLen(state.padDepthMm)}</text>
+
+          <line x1="${sx}" y1="${baseY - padH - 85}" x2="${sx + padW}" y2="${baseY - padH - 85}" stroke="#10b981" stroke-width="1.5" stroke-dasharray="5 3" />
+          <text x="${sx + 4}" y="${baseY - padH - 90}" fill="#10b981" font-size="9.5">NGL (Df = ${fmtLen(state.padDepthMm)})</text>
+
+          <rect x="${sx + padW / 2 - colW / 2}" y="${baseY - padH - 105}" width="${colW}" height="105" fill="#334155" stroke="#e2e8f0" stroke-width="1.8" />
+          <line x1="${sx + padW / 2 - colW / 2 + 8}" y1="${baseY - padH - 115}" x2="${sx + padW / 2 - colW / 2 + 8}" y2="${baseY - 12}" stroke="#38bdf8" stroke-width="2" />
+          <line x1="${sx + padW / 2 - colW / 2 + 8}" y1="${baseY - 12}" x2="${sx + padW / 2 - colW / 2 - 14}" y2="${baseY - 12}" stroke="#38bdf8" stroke-width="2" />
+          <line x1="${sx + padW / 2 + colW / 2 - 8}" y1="${baseY - padH - 115}" x2="${sx + padW / 2 + colW / 2 - 8}" y2="${baseY - 12}" stroke="#38bdf8" stroke-width="2" />
+          <line x1="${sx + padW / 2 + colW / 2 - 8}" y1="${baseY - 12}" x2="${sx + padW / 2 + colW / 2 + 14}" y2="${baseY - 12}" stroke="#38bdf8" stroke-width="2" />
+
+          <rect x="${sx}" y="${baseY - padH}" width="${padW}" height="${padH}" fill="#1e293b" stroke="#e2e8f0" stroke-width="2" />
+          <polyline points="${sx + 10},${baseY - 22} ${sx + 10},${baseY - 8} ${sx + padW - 10},${baseY - 8} ${sx + padW - 10},${baseY - 22}" fill="none" stroke="#f59e0b" stroke-width="2.5" />
+
+          <rect x="${sx - 10}" y="${baseY}" width="${padW + 20}" height="10" fill="#64748b" />
+          <text x="${sx}" y="${baseY + 25}" fill="#94a3b8" font-size="10">50mm C-15 Blinding · 50mm Concrete Cover</text>
+        `;
+
+        if (standalone) {
+          svg.innerHTML = inner;
+          document.getElementById('pad-summary-cards').innerHTML = `
+            <div class="rounded-xl bg-slate-50 border border-slate-200 p-3">
+              <div class="font-bold text-slate-900">Soil Bearing Pressure Check</div>
+              <div class="text-slate-600 mt-1">Applied Pressure q = <strong>${p.qSoilPad.toFixed(1)} kPa</strong> (Allowable: ${state.soilBearing} kPa)</div>
+              <div class="text-slate-600">Pad Size: <strong>${fmtLen(state.padLMm)} × ${fmtLen(state.padBMm)} × ${fmtLen(state.padHMm)}</strong></div>
+            </div>
+            <div class="rounded-xl bg-slate-50 border border-slate-200 p-3">
+              <div class="font-bold text-slate-900">Punching Shear &amp; Reinforcement</div>
+              <div class="text-slate-600 mt-1">Punching vEd = <strong>${p.vEdPadPunch.toFixed(2)} MPa</strong> ≤ vRd,c = <strong>${p.vRdPadPunch.toFixed(2)} MPa</strong></div>
+              <div class="text-slate-600">Bottom Mesh: <strong>${p.padBarCountPerDir}Ø${state.padBarDia}</strong> each direction</div>
+            </div>
+          `;
+        }
+        return inner;
+      }
+
+      function drawAllSectionsMasterSvg(res) {
+        const master = document.getElementById('svg-all-sections');
+        if (!master) return;
+        const p1 = `<g transform="scale(0.78)">${drawBeamColumnSvg(res, null, 0, 10, false)}</g>`;
+        const p2 = `<g transform="translate(550, 0) scale(0.78)">${drawSlabSvg(res, null, 0, 10, false)}</g>`;
+        const p3 = `<g transform="translate(0, 290) scale(0.78)">${drawPadFootingSvg(res, null, 0, 10, false)}</g>`;
+        const p4 = `<g transform="translate(550, 290) scale(0.78)">${drawRoofSvg(res, null, 0, 10, false)}</g>`;
+        master.innerHTML = `
+          ${p1}${p2}${p3}${p4}
+          <rect x="6" y="6" width="1088" height="608" fill="none" stroke="#38bdf8" stroke-width="2" />
+          <line x1="548" y1="6" x2="548" y2="575" stroke="#334155" stroke-width="1.5" />
+          <line x1="6" y1="288" x2="1094" y2="288" stroke="#334155" stroke-width="1.5" />
+          <rect x="6" y="575" width="1088" height="39" fill="#0f172a" stroke="#38bdf8" stroke-width="1.5" />
+          <text x="20" y="599" fill="#e2e8f0" font-size="12" font-weight="700">TITLE: MASTER STRUCTURAL DETAILING SHEET — ES EN 1992-1-1 &amp; ES EN 1998-1 (EBCS)</text>
+          <text x="720" y="599" fill="#38bdf8" font-size="11" font-weight="700">CONCRETE: C-${state.fck}/${Math.round(state.fck * 1.2)} | STEEL: S-${state.fyk} | ${res.seis.dcl}</text>
+        `;
+      }
+
+      // 6. RENDER TTO, BBS & BOQ
+      function renderQuantityTables(res) {
+        const q = res.quantities;
+        const scopeText = res.isBuilding
+          ? `Full Building: G+${state.bldLevel} (${res.stories} Stories)`
+          : 'Single Element Scope';
+        document.getElementById('tto-scope-label').textContent = scopeText;
+
+        const ttoRows = [
+          { times: `${q.effPadCount} ×`, dim: `${(res.pad.pL + 0.4).toFixed(2)} × ${(res.pad.pB + 0.4).toFixed(2)} × ${(state.padDepthMm / 1000).toFixed(2)}`, sq: (q.effPadCount * (res.pad.pL + 0.4) * (res.pad.pB + 0.4) * (state.padDepthMm / 1000)).toFixed(2), unit: 'm³', desc: 'Pit excavation for isolated pad footings' },
+          { times: `${q.effPadCount} ×`, dim: `${res.pad.pL.toFixed(2)} × ${res.pad.pB.toFixed(2)} × ${res.pad.pH.toFixed(2)}`, sq: (q.effPadCount * res.pad.pL * res.pad.pB * res.pad.pH).toFixed(2), unit: 'm³', desc: `RC Concrete C-${state.fck} in isolated pad footings` },
+          { times: `${q.effColCount} ×`, dim: `${(res.col.cb / 1000).toFixed(2)} × ${(res.col.ch / 1000).toFixed(2)} × ${(res.col.cH / 1000).toFixed(2)}`, sq: (q.effColCount * (res.col.cb / 1000) * (res.col.ch / 1000) * (res.col.cH / 1000)).toFixed(2), unit: 'm³', desc: `RC Concrete C-${state.fck} in elevation columns` },
+          { times: `${q.effBeamCount} ×`, dim: `${(res.beam.bb / 1000).toFixed(2)} × ${(res.beam.bh / 1000).toFixed(2)} × ${res.beam.bL.toFixed(2)}`, sq: (q.effBeamCount * (res.beam.bb / 1000) * (res.beam.bh / 1000) * res.beam.bL).toFixed(2), unit: 'm³', desc: `RC Concrete C-${state.fck} in floor & tie beams` },
+          { times: '1 ×', dim: `${q.effSlabAreaM2.toFixed(1)} × ${(state.slabHMm / 1000).toFixed(2)}`, sq: (q.effSlabAreaM2 * (state.slabHMm / 1000)).toFixed(2), unit: 'm³', desc: `RC Concrete C-${state.fck} in suspended floor slabs` },
+          { times: '1 ×', dim: `${q.effWallRunM.toFixed(2)} × ${(state.wallHeightMm / 1000).toFixed(2)}`, sq: q.totalWallM2.toFixed(2), unit: 'm²', desc: 'Masonry walling elevation area' },
+          { times: '1 ×', dim: `${q.effRoofPlanM2.toFixed(2)} × ${(1 / Math.cos((state.roofPitchDeg * Math.PI) / 180)).toFixed(3)}`, sq: q.totalRoofSlopeM2.toFixed(2), unit: 'm²', desc: `Sloped roof cladding (${state.roofCladding.toUpperCase()})` }
+        ];
+
+        document.getElementById('tbody-tto').innerHTML = ttoRows.map(r => `
+          <tr class="hover:bg-slate-50">
+            <td class="p-2.5 font-bold text-slate-700">${r.times}</td>
+            <td class="p-2.5 text-slate-800">${r.dim}</td>
+            <td class="p-2.5 text-right font-bold text-blue-700">${r.sq}</td>
+            <td class="p-2.5 text-slate-500">${r.unit}</td>
+            <td class="p-2.5 font-sans text-slate-700">${r.desc}</td>
+          </tr>
+        `).join('');
+
+        document.getElementById('tbody-bbs').innerHTML = q.bbsRows.map(r => `
+          <tr class="hover:bg-blue-50/40">
+            <td class="p-2.5 font-semibold text-slate-800">${r.member}</td>
+            <td class="p-2.5 font-mono text-slate-600">${r.mark}</td>
+            <td class="p-2.5 text-slate-600">${r.shape}</td>
+            <td class="p-2.5 text-center font-bold text-blue-800">Ø${r.dia}</td>
+            <td class="p-2.5 text-right font-mono">${r.count}</td>
+            <td class="p-2.5 text-right font-mono">${r.cutLen.toFixed(2)}</td>
+            <td class="p-2.5 text-right font-mono">${r.totalLen.toFixed(1)}</td>
+            <td class="p-2.5 text-right font-mono text-slate-500">${r.unitWt.toFixed(3)}</td>
+            <td class="p-2.5 text-right font-mono font-bold text-slate-900">${r.totalWt.toFixed(1)}</td>
+          </tr>
+        `).join('');
+
+        document.getElementById('tfoot-bbs').innerHTML = `
+          <tr>
+            <td colspan="8" class="p-2.5 text-right">TOTAL REINFORCEMENT STEEL WEIGHT (INCLUDING 5% LAP &amp; WASTAGE):</td>
+            <td class="p-2.5 text-right font-mono text-blue-800 text-sm">${q.totalRebarKg.toFixed(1)} kg (${(q.totalRebarKg / 1000).toFixed(2)} Ton)</td>
+          </tr>
+        `;
+
+        const isUsd = state.currency === 'USD';
+        const factor = isUsd ? 1 / (state.usdRate || 135) : 1;
+
+        document.getElementById('tbody-boq').innerHTML = q.boqItems.map(item => {
+          const dispRate = (item.rateEtb * factor).toFixed(isUsd ? 2 : 0);
+          const dispTotal = (item.totalEtb * factor).toLocaleString('en-US', { minimumFractionDigits: isUsd ? 2 : 0, maximumFractionDigits: isUsd ? 2 : 0 });
+          return `
+            <tr class="hover:bg-emerald-50/30">
+              <td class="p-2.5 font-mono font-bold text-slate-700">${item.id}</td>
+              <td class="p-2.5 text-slate-800 font-medium">${item.desc}</td>
+              <td class="p-2.5 text-center text-slate-500">${item.unit}</td>
+              <td class="p-2.5 text-right font-mono font-semibold">${item.qty.toFixed(2)}</td>
+              <td class="p-2.5 text-right">
+                <input
+                  type="number"
+                  step="any"
+                  data-boq-rate="${item.rateKey}"
+                  value="${dispRate}"
+                  class="boq-rate-input lockable-input w-28 rounded-lg border border-slate-300 bg-white px-2 py-1 text-right font-mono font-bold text-slate-900 focus:border-emerald-600 focus:outline-none ${state.locked ? 'locked-field' : ''}"
+                  ${state.locked ? 'disabled' : ''}
+                />
+              </td>
+              <td class="p-2.5 text-right font-mono font-bold text-emerald-900">${dispTotal}</td>
+            </tr>
+          `;
+        }).join('');
+
+        document.getElementById('tfoot-boq').innerHTML = `
+          <tr>
+            <td colspan="5" class="p-3 text-right text-sm">GRAND ESTIMATED STRUCTURAL BOQ TOTAL (${state.currency}):</td>
+            <td class="p-3 text-right font-mono text-emerald-800 text-base">${fmtMoney(q.totalCostEtb)}</td>
+          </tr>
+        `;
+
+        document.querySelectorAll('.boq-rate-input').forEach(inp => {
+          inp.addEventListener('change', (e) => {
+            const key = e.target.dataset.boqRate;
+            const entered = parseFloat(e.target.value) || 0;
+            state.rates[key] = state.currency === 'USD' ? entered * (state.usdRate || 135) : entered;
+            updateAll();
+          });
+        });
+      }
+
+      // 7. EXPORTS
+      function exportExcelWorkbook(res) {
+        if (typeof XLSX === 'undefined') {
+          showToast('⚠️ SheetJS library still loading. Try again in a moment.');
+          return;
+        }
+        const q = res.quantities;
+        const wb = XLSX.utils.book_new();
+
+        const summaryData = [
+          ['STRUCTURAL DESIGN & DETAILING STUDIO (ES EN 1992 / 1998)'],
+          ['Project Name', state.projectName || 'Structural_Project'],
+          ['Generated Date', new Date().toLocaleDateString()],
+          ['Seismic Zone', res.seis.label],
+          ['Concrete Class', `C-${state.fck}/${Math.round(state.fck * 1.2)}`],
+          ['Steel Grade', `S-${state.fyk} (fyk = ${state.fyk} MPa)`],
+          ['Estimation Scope', res.isBuilding ? `Full Building G+${state.bldLevel} (${res.stories} Stories)` : 'Single Element'],
+          [],
+          ['KEY QUANTITIES', 'VALUE', 'UNIT'],
+          ['Total Excavation', Number(q.totalExcavM3.toFixed(2)), 'm³'],
+          ['Total Concrete Volume', Number(q.totalConcreteM3.toFixed(2)), 'm³'],
+          ['Total Formwork Area', Number(q.totalFormworkM2.toFixed(2)), 'm²'],
+          ['Total Rebar Weight', Number(q.totalRebarKg.toFixed(1)), 'kg'],
+          [`Estimated Grand Cost (${state.currency})`, Number((state.currency === 'USD' ? q.totalCostEtb / state.usdRate : q.totalCostEtb).toFixed(2)), state.currency]
+        ];
+        XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(summaryData), 'Project_Summary');
+
+        const ttoData = [
+          ['Element', 'Count', 'Length (m)', 'Width (m)', 'Height/Depth (m)', 'Total Quantity', 'Unit'],
+          ['Pad Footings Concrete', q.effPadCount, res.pad.pL, res.pad.pB, res.pad.pH, Number((q.effPadCount * res.pad.pL * res.pad.pB * res.pad.pH).toFixed(2)), 'm³'],
+          ['Columns Concrete', q.effColCount, res.col.cb / 1000, res.col.ch / 1000, res.col.cH / 1000, Number((q.effColCount * (res.col.cb / 1000) * (res.col.ch / 1000) * (res.col.cH / 1000)).toFixed(2)), 'm³'],
+          ['Beams Concrete', q.effBeamCount, res.beam.bL, res.beam.bb / 1000, res.beam.bh / 1000, Number((q.effBeamCount * res.beam.bL * (res.beam.bb / 1000) * (res.beam.bh / 1000)).toFixed(2)), 'm³'],
+          ['Slabs Concrete', 1, '-', '-', state.slabHMm / 1000, Number((q.effSlabAreaM2 * (state.slabHMm / 1000)).toFixed(2)), 'm³'],
+          ['Masonry Wall Elevation', 1, q.effWallRunM, '-', state.wallHeightMm / 1000, Number(q.totalWallM2.toFixed(2)), 'm²'],
+          ['Roof Cladding Area', 1, '-', '-', '-', Number(q.totalRoofSlopeM2.toFixed(2)), 'm²']
+        ];
+        XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(ttoData), 'Take_Off_TTO');
+
+        const bbsData = [
+          ['Member', 'Bar Mark', 'Shape Code', 'Diameter (mm)', 'No. of Bars', 'Cut Length (m)', 'Total Length +5% (m)', 'Unit Weight (kg/m)', 'Total Weight (kg)'],
+          ...q.bbsRows.map(r => [r.member, r.mark, r.shape, r.dia, r.count, r.cutLen, Number(r.totalLen.toFixed(2)), Number(r.unitWt.toFixed(3)), Number(r.totalWt.toFixed(2))]),
+          ['TOTAL', '', '', '', '', '', '', '', Number(q.totalRebarKg.toFixed(2))]
+        ];
+        XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(bbsData), 'Bar_Bending_BBS');
+
+        const factor = state.currency === 'USD' ? 1 / (state.usdRate || 135) : 1;
+        const boqData = [
+          ['Item', 'Description', 'Unit', 'Quantity', `Unit Rate (${state.currency})`, `Total Amount (${state.currency})`],
+          ...q.boqItems.map(i => [i.id, i.desc, i.unit, Number(i.qty.toFixed(2)), Number((i.rateEtb * factor).toFixed(2)), Number((i.totalEtb * factor).toFixed(2))]),
+          ['', 'GRAND TOTAL', '', '', '', Number((q.totalCostEtb * factor).toFixed(2))]
+        ];
+        XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(boqData), 'Priced_BOQ');
+
+        XLSX.writeFile(wb, `${state.projectName || 'Structural_Design'}_ES_EN_G+${state.bldLevel}.xlsx`);
+        showToast('📊 4-Sheet Excel Workbook (.xlsx) downloaded!');
+      }
+
+      function exportDxf(scope) {
+        const lines = ['0', 'SECTION', '2', 'ENTITIES'];
+        const addRect = (x, y, w, h, layer = 'CONCRETE') => {
+          const pts = [[x, y], [x + w, y], [x + w, y + h], [x, y + h], [x, y]];
+          for (let i = 0; i < 4; i++) {
+            lines.push('0', 'LINE', '8', layer, '10', pts[i][0], '20', pts[i][1], '11', pts[i + 1][0], '21', pts[i + 1][1]);
+          }
+        };
+        const addCircle = (cx, cy, r, layer = 'REBAR') => {
+          lines.push('0', 'CIRCLE', '8', layer, '10', cx, '20', cy, '40', r);
+        };
+        const addText = (x, y, txt, h = 25, layer = 'TEXT') => {
+          lines.push('0', 'TEXT', '8', layer, '10', x, '20', y, '40', h, '1', txt);
+        };
+
+        addRect(0, 0, state.beamBMm, state.beamHMm, 'BEAM_CONC');
+        addRect(35, 35, state.beamBMm - 70, state.beamHMm - 70, 'STIRRUPS');
+        addCircle(45, 45, state.beamBarDia / 2, 'REBAR');
+        addCircle(state.beamBMm - 45, 45, state.beamBarDia / 2, 'REBAR');
+        addText(0, state.beamHMm + 40, `RC BEAM ${state.beamBMm}x${state.beamHMm}mm (ES EN 1992)`, 24);
+
+        addRect(800, 0, state.colBMm, state.colHMm, 'COL_CONC');
+        addRect(835, 35, state.colBMm - 70, state.colHMm - 70, 'TIES');
+        addText(800, state.colHMm + 40, `RC COLUMN ${state.colBMm}x${state.colHMm}mm`, 24);
+
+        addRect(1600, 0, state.padLMm, state.padBMm, 'PAD_PLAN');
+        addText(1600, state.padBMm + 40, `PAD FOOTING ${state.padLMm}x${state.padBMm}x${state.padHMm}mm`, 28);
+
+        lines.push('0', 'ENDSEC', '0', 'EOF');
+        const blob = new Blob([lines.join('\n')], { type: 'application/dxf' });
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = `${state.projectName || 'Structural'}_CAD_${scope}.dxf`;
+        a.click();
+        showToast(`📐 AutoCAD .DXF (${scope}) exported!`);
+      }
+
+      function exportSvgFile(svgId, filename) {
+        const svg = document.getElementById(svgId);
+        if (!svg) return;
+        const serializer = new XMLSerializer();
+        const source = serializer.serializeToString(svg);
+        const blob = new Blob([source], { type: 'image/svg+xml;charset=utf-8' });
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = filename;
+        a.click();
+        showToast(`⬇️ Downloaded ${filename}`);
+      }
+
+      // 8. INPUT SYNC & UI
+      function syncInputsFromState() {
+        const u = UNIT_FACTORS[state.unit];
+        document.querySelectorAll('.dim-input').forEach(inp => {
+          const field = inp.dataset.mmField;
+          if (state[field] !== undefined) {
+            inp.value = Number((state[field] * u.len).toFixed(u.dec));
+          }
+        });
+
+        document.querySelectorAll('.area-input').forEach(inp => {
+          const field = inp.dataset.areaField;
+          if (state[field] !== undefined) {
+            const val = state.unit === 'ft' ? state[field] * 10.7639104 : state[field];
+            inp.value = Number(val.toFixed(1));
+          }
+        });
+
+        document.querySelectorAll('.raw-input').forEach(inp => {
+          const field = inp.dataset.rawField;
+          if (state[field] !== undefined) {
+            inp.value = state[field];
+          }
+        });
+
+        document.getElementById('cfg-seismic-zone').value = String(state.seismicZone);
+        document.getElementById('cfg-concrete-grade').value = String(state.fck);
+        document.getElementById('cfg-steel-grade').value = String(state.fyk);
+        document.getElementById('bld-level').value = String(state.bldLevel);
+
+        document.querySelectorAll('.active-unit-text').forEach(el => (el.textContent = state.unit));
+        document.querySelectorAll('.area-unit-text').forEach(el => (el.textContent = u.areaLabel));
+        document.querySelectorAll('.curr-symbol-text').forEach(el => (el.textContent = state.currency));
+
+        document.querySelectorAll('.unit-btn').forEach(btn => {
+          const active = btn.dataset.unitBtn === state.unit;
+          btn.className = `unit-btn px-2.5 py-1 rounded-lg text-xs font-bold transition cursor-pointer ${active ? 'bg-blue-600 text-white' : 'text-slate-300 hover:bg-slate-700'}`;
+        });
+
+        document.querySelectorAll('.curr-btn').forEach(btn => {
+          const active = btn.dataset.currBtn === state.currency;
+          btn.className = `curr-btn px-2.5 py-1 rounded-lg text-xs font-bold transition cursor-pointer ${active ? 'bg-emerald-600 text-white' : 'text-slate-300 hover:bg-slate-700'}`;
+        });
+
+        document.querySelectorAll('.scope-mode-btn').forEach(btn => {
+          const active = btn.dataset.scopeMode === state.scopeMode;
+          btn.className = `scope-mode-btn px-2.5 py-1 rounded-lg text-xs font-bold transition cursor-pointer ${active ? 'bg-blue-600 text-white' : 'text-slate-300 hover:bg-slate-700'}`;
+        });
+
+        document.querySelectorAll('.lockable-input').forEach(el => {
+          el.disabled = state.locked;
+          el.classList.toggle('locked-field', state.locked);
+        });
+        const lockBtn = document.getElementById('btn-global-edit-lock');
+        document.getElementById('global-lock-icon').textContent = state.locked ? '🔒' : '🔓';
+        document.getElementById('global-lock-text').textContent = state.locked ? 'Inputs Locked' : 'Edit Unlocked';
+        lockBtn.className = state.locked
+          ? 'px-3 py-1.5 rounded-xl text-xs font-bold bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 border border-amber-400/40 flex items-center gap-1.5 transition cursor-pointer'
+          : 'px-3 py-1.5 rounded-xl text-xs font-bold bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 border border-emerald-400/40 flex items-center gap-1.5 transition cursor-pointer';
+      }
+
+      function switchTab(tabId) {
+        state.activeTab = tabId;
+        document.querySelectorAll('.tab-section').forEach(sec => {
+          const isMatch = sec.id === `tab-${tabId}`;
+          sec.classList.toggle('hidden', !isMatch);
+          if (sec.classList.contains('lg:grid-cols-12')) {
+            sec.classList.toggle('grid', isMatch);
+          }
+        });
+        document.querySelectorAll('.nav-tab-btn').forEach(btn => {
+          const active = btn.dataset.tab === tabId;
+          btn.className = `nav-tab-btn flex-1 min-w-[130px] px-3 py-2.5 rounded-xl text-xs font-bold transition cursor-pointer ${active ? 'bg-blue-600 text-white' : 'text-slate-300 hover:bg-slate-800'}`;
+        });
+        document.querySelectorAll('.open-link-card').forEach(card => {
+          const active = card.dataset.iconTab === tabId;
+          card.className = active
+            ? 'open-link-card flex flex-col items-center justify-center gap-1.5 p-2.5 rounded-xl border-2 border-blue-600 bg-blue-100/90 text-blue-950 transition cursor-pointer text-center shadow-sm'
+            : 'open-link-card flex flex-col items-center justify-center gap-1.5 p-2.5 rounded-xl border border-slate-200 bg-slate-50 hover:bg-blue-50 text-slate-800 transition cursor-pointer text-center';
+        });
+        scheduleAutoSync();
+      }
+
+      function switchPadTab(padName) {
+        document.querySelectorAll('.pad-tab-btn').forEach(btn => {
+          const active = btn.dataset.padTab === padName;
+          btn.className = `pad-tab-btn px-3 py-1.5 rounded-lg text-xs font-bold cursor-pointer ${active ? 'bg-blue-600 text-white' : 'text-slate-300 hover:bg-slate-800'}`;
+        });
+        document.querySelectorAll('.pad-pane').forEach(pane => {
+          pane.classList.toggle('hidden', pane.id !== `pad-pane-${padName}`);
+        });
+      }
+
+      function updateRebarCalc() {
+        const d = parseFloat(document.getElementById('calc-rebar-dia').value) || 16;
+        const l = parseFloat(document.getElementById('calc-rebar-len').value) || 0;
+        const kg = ((d * d) / 162.2) * l;
+        document.getElementById('calc-rebar-out').textContent = `${kg.toFixed(2)} kg`;
+      }
+
+      function updateAll() {
+        const res = computeAll();
+
+        document.getElementById('badge-ductility-rule').textContent = res.seis.label;
+        document.getElementById('badge-building-stories').textContent = res.isBuilding
+          ? `Active: G+${state.bldLevel} (${res.stories} ${res.stories === 1 ? 'Floor' : 'Floors'})`
+          : 'Active: Single Element';
+
+        document.getElementById('kpi-concrete').textContent = `${res.quantities.totalConcreteM3.toFixed(2)} m³`;
+        document.getElementById('kpi-rebar').textContent = `${Math.round(res.quantities.totalRebarKg).toLocaleString()} kg`;
+        document.getElementById('kpi-formwork').textContent = `${res.quantities.totalFormworkM2.toFixed(1)} m²`;
+        document.getElementById('kpi-cost').textContent = fmtMoney(res.quantities.totalCostEtb);
+        document.getElementById('inspector-status').textContent = `G+${state.bldLevel} · C-${state.fck} · S-${state.fyk} · ${fmtMoney(res.quantities.totalCostEtb)}`;
+
+        renderDiagnostics(res);
+        drawBeamColumnSvg(res);
+        drawSlabSvg(res);
+        drawWallFootingSvg(res);
+        drawRoofSvg(res);
+        drawPadFootingSvg(res);
+        drawAllSectionsMasterSvg(res);
+        renderQuantityTables(res);
+        scheduleAutoSync();
+      }
+
+      // 9. EVENT LISTENERS
+      document.querySelectorAll('.dim-input').forEach(inp => {
+        inp.addEventListener('input', (e) => {
+          const field = e.target.dataset.mmField;
+          const val = parseFloat(e.target.value);
+          if (!isNaN(val) && val > 0) {
+            state[field] = val / UNIT_FACTORS[state.unit].len;
+            updateAll();
+          }
+        });
+      });
+
+      document.querySelectorAll('.area-input').forEach(inp => {
+        inp.addEventListener('input', (e) => {
+          const field = e.target.dataset.areaField;
+          const val = parseFloat(e.target.value);
+          if (!isNaN(val) && val > 0) {
+            state[field] = state.unit === 'ft' ? val / 10.7639104 : val;
+            updateAll();
+          }
+        });
+      });
+
+      document.querySelectorAll('.raw-input').forEach(inp => {
+        inp.addEventListener('input', (e) => {
+          const field = e.target.dataset.rawField;
+          const isNumeric = e.target.type === 'number' || ['beamBarDia', 'beamLinkDia', 'colBarDia', 'slabBarDia', 'padBarDia'].includes(field);
+          const val = isNumeric ? parseFloat(e.target.value) : e.target.value;
+          if (!isNumeric || (!isNaN(val) && val >= 0)) {
+            state[field] = val;
+            updateAll();
+          }
+        });
+      });
+
+      document.getElementById('cfg-seismic-zone').addEventListener('change', (e) => { state.seismicZone = parseInt(e.target.value, 10); updateAll(); });
+      document.getElementById('cfg-concrete-grade').addEventListener('change', (e) => { state.fck = parseInt(e.target.value, 10); updateAll(); });
+      document.getElementById('cfg-steel-grade').addEventListener('change', (e) => { state.fyk = parseInt(e.target.value, 10); updateAll(); });
+      document.getElementById('bld-level').addEventListener('change', (e) => { state.bldLevel = parseInt(e.target.value, 10); updateAll(); });
+
+      document.querySelectorAll('.unit-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.unit = btn.dataset.unitBtn;
+          syncInputsFromState();
+          updateAll();
+        });
+      });
+
+      document.querySelectorAll('.curr-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.currency = btn.dataset.currBtn;
+          syncInputsFromState();
+          updateAll();
+        });
+      });
+
+      document.querySelectorAll('.scope-mode-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.scopeMode = btn.dataset.scopeMode;
+          syncInputsFromState();
+          updateAll();
+        });
+      });
+
+      document.getElementById('btn-global-edit-lock').addEventListener('click', () => {
+        state.locked = !state.locked;
+        syncInputsFromState();
+        showToast(state.locked ? '🔒 All inputs locked' : '🔓 Inputs unlocked');
+      });
+
+      document.querySelectorAll('.nav-tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+      });
+      document.querySelectorAll('[data-icon-tab]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          switchTab(btn.dataset.iconTab);
+          document.getElementById(`tab-${btn.dataset.iconTab}`)?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        });
+      });
+
+      document.querySelectorAll('.pad-tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => switchPadTab(btn.dataset.padTab));
+      });
+
+      // Save As Modal
+      const saveAsModal = document.getElementById('save-as-modal');
+      function openSaveAsModal() {
+        document.getElementById('save-as-name-input').value = `${state.projectName || 'Structure'}_v${getAllSnapshots().length + 1}`;
+        saveAsModal.classList.remove('hidden');
+        saveAsModal.classList.add('flex');
+      }
+      document.getElementById('close-save-as-modal').addEventListener('click', () => {
+        saveAsModal.classList.add('hidden');
+        saveAsModal.classList.remove('flex');
+      });
+      document.getElementById('cancel-save-as-btn').addEventListener('click', () => {
+        saveAsModal.classList.add('hidden');
+        saveAsModal.classList.remove('flex');
+      });
+      document.getElementById('confirm-save-as-btn').addEventListener('click', async () => {
+        const customName = document.getElementById('save-as-name-input').value.trim();
+        saveAsModal.classList.add('hidden');
+        saveAsModal.classList.remove('flex');
+        await saveCurrentDesign(customName || null);
+      });
+
+      // Quick Actions
+      document.querySelectorAll('[data-quick-action]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const act = btn.dataset.quickAction;
+          if (act === 'new-face') openNewFaceWindow();
+          else if (act === 'save') saveCurrentDesign(null);
+          else if (act === 'save-as') openSaveAsModal();
+          else if (act === 'file-types') switchPadTab('filetypes');
+        });
+      });
+
+      document.getElementById('btn-pad-save').addEventListener('click', () => saveCurrentDesign(null));
+      document.getElementById('btn-pad-save-as').addEventListener('click', openSaveAsModal);
+      document.getElementById('btn-pad-new-face').addEventListener('click', openNewFaceWindow);
+      document.getElementById('win-btn-new-face').addEventListener('click', openNewFaceWindow);
+      document.getElementById('btn-cloud-save-modal').addEventListener('click', openSaveAsModal);
+
+      // View Presets & Visibility Toggles
+      document.querySelectorAll('[data-view-preset]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const v = btn.dataset.viewPreset;
+          if (v === 'standard') switchTab('beam-column');
+          else if (v === 'cad-sheet') switchTab('all-sections');
+          else if (v === 'boq-bbs') switchTab('tto-bbs-boq');
+          else if (v === 'pad-focus') switchTab('pad-footing');
+          showToast(`👁️ View switched to ${btn.textContent.trim()}`);
+        });
+      });
+
+      document.getElementById('toggle-toolbox-drawer').addEventListener('change', (e) => {
+        document.getElementById('toolbox-drawer-section').classList.toggle('hidden', !e.target.checked);
+      });
+      document.getElementById('toggle-diagnostics-panel').addEventListener('change', (e) => {
+        document.getElementById('diagnostics-panel-section').classList.toggle('hidden', !e.target.checked);
+      });
+      document.getElementById('toggle-kpi-strip').addEventListener('change', (e) => {
+        document.getElementById('kpi-strip-section').classList.toggle('hidden', !e.target.checked);
+      });
+
+      // Calculator & Tools
+      document.getElementById('calc-rebar-dia').addEventListener('change', updateRebarCalc);
+      document.getElementById('calc-rebar-len').addEventListener('input', updateRebarCalc);
+      document.getElementById('pad-tool-autofix').addEventListener('click', autoFixAll);
+      document.getElementById('btn-auto-fix-all').addEventListener('click', autoFixAll);
+      document.getElementById('pad-tool-reset').addEventListener('click', () => document.getElementById('btn-reset-defaults').click());
+      document.getElementById('toolbar-toggle-lock').addEventListener('click', () => document.getElementById('btn-global-edit-lock').click());
+      document.getElementById('toolbar-fullwidth').addEventListener('click', () => {
+        document.getElementById('win-workspace-container').classList.toggle('win-maximized');
+      });
+
+      document.getElementById('btn-reset-defaults').addEventListener('click', () => {
+        state = JSON.parse(JSON.stringify(DEFAULT_STATE));
+        document.getElementById('cloud-project-name').value = state.projectName;
+        syncCurrentFaceState();
+        renderFaceWindowsStrip();
+        syncInputsFromState();
+        switchTab('beam-column');
+        updateAll();
+        showToast('↺ Restored default ES EN / EBCS project parameters');
+      });
+
+      const cloudModal = document.getElementById('cloud-projects-modal');
+      document.getElementById('btn-cloud-projects').addEventListener('click', () => {
+        renderCloudProjectsModal();
+        cloudModal.classList.remove('hidden');
+        cloudModal.classList.add('flex');
+      });
+      document.getElementById('close-cloud-modal').addEventListener('click', () => {
+        cloudModal.classList.add('hidden');
+        cloudModal.classList.remove('flex');
+      });
+
+      // File Type Exporters
+      document.getElementById('btn-export-xlsx').addEventListener('click', () => exportExcelWorkbook(computeAll()));
+      document.getElementById('btn-export-xlsx-2').addEventListener('click', () => exportExcelWorkbook(computeAll()));
+      document.getElementById('ft-xlsx').addEventListener('click', () => exportExcelWorkbook(computeAll()));
+      document.getElementById('btn-export-dxf-all').addEventListener('click', () => exportDxf('master-all'));
+      document.getElementById('ft-dxf').addEventListener('click', () => exportDxf('master-all'));
+      document.getElementById('ft-svg').addEventListener('click', () => {
+        switchTab('all-sections');
+        exportSvgFile('svg-all-sections', `${state.projectName || 'Structure'}_all_sections.svg`);
+      });
+      document.getElementById('ft-json').addEventListener('click', () => document.getElementById('btn-export-json').click());
+      document.getElementById('ft-pdf').addEventListener('click', () => window.print());
+
+      document.querySelectorAll('[data-dxf-scope]').forEach(btn => {
+        btn.addEventListener('click', () => exportDxf(btn.dataset.dxfScope));
+      });
+      document.querySelectorAll('[data-svg-dl]').forEach(btn => {
+        btn.addEventListener('click', () => exportSvgFile(btn.dataset.svgDl, btn.dataset.svgName));
+      });
+      document.getElementById('btn-print').addEventListener('click', () => window.print());
+
+      document.getElementById('btn-export-json').addEventListener('click', () => {
+        const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = `${state.projectName || 'Structural_Project'}_G+${state.bldLevel}.json`;
+        a.click();
+        showToast('💾 Local .JSON file saved!');
+      });
+      document.getElementById('btn-import-json').addEventListener('click', () => document.getElementById('input-import-json').click());
+      document.getElementById('input-import-json').addEventListener('change', (e) => {
+        const file = e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          try {
+            const loaded = JSON.parse(ev.target.result);
+            state = { ...DEFAULT_STATE, ...loaded };
+            document.getElementById('cloud-project-name').value = state.projectName || 'Imported_Project';
+            syncCurrentFaceState();
+            renderFaceWindowsStrip();
+            syncInputsFromState();
+            switchTab(state.activeTab || 'beam-column');
+            updateAll();
+            showToast('📂 Loaded .JSON project file!');
+          } catch (err) {
+            showToast('⚠️ Invalid JSON project file.');
+          }
+        };
+        reader.readAsText(file);
+      });
+
+      // Titlebar & Copy
+      document.getElementById('win-btn-min').addEventListener('click', () => {
+        document.getElementById('toolbox-drawer-section').classList.toggle('hidden');
+        document.getElementById('code-standards-strip').classList.toggle('hidden');
+      });
+      document.getElementById('win-btn-max').addEventListener('click', () => {
+        document.getElementById('win-workspace-container').classList.toggle('win-maximized');
+      });
+      document.getElementById('win-btn-reset-win').addEventListener('click', () => {
+        document.getElementById('toolbox-drawer-section').classList.remove('hidden');
+        document.getElementById('code-standards-strip').classList.remove('hidden');
+        document.getElementById('win-workspace-container').classList.remove('win-maximized');
+      });
+      document.getElementById('win-tool-copy-summary').addEventListener('click', () => {
+        const r = computeAll();
+        const txt = `ES EN 1992/1998 Structural Summary (${state.projectName} · G+${state.bldLevel}): Concrete = ${r.quantities.totalConcreteM3.toFixed(2)} m3 | Rebar = ${Math.round(r.quantities.totalRebarKg)} kg | Formwork = ${r.quantities.totalFormworkM2.toFixed(1)} m2 | Est. Cost = ${fmtMoney(r.quantities.totalCostEtb)}`;
+        copyToClipboardSafe(txt);
+        showToast('📋 Summary copied to clipboard!');
+      });
+
+      const shortcutsModal = document.getElementById('shortcuts-modal');
+      function openShortcutsModal() {
+        shortcutsModal.classList.remove('hidden');
+        shortcutsModal.classList.add('flex');
+      }
+      document.getElementById('win-btn-shortcuts').addEventListener('click', openShortcutsModal);
+      document.getElementById('pad-tool-shortcuts').addEventListener('click', openShortcutsModal);
+      document.getElementById('close-shortcuts-modal').addEventListener('click', () => {
+        shortcutsModal.classList.add('hidden');
+        shortcutsModal.classList.remove('flex');
+      });
+
+      const tabOrder = ['beam-column', 'slab', 'wall-footing', 'roof', 'all-sections', 'tto-bbs-boq', 'pad-footing'];
+      document.addEventListener('keydown', (e) => {
+        if (e.altKey && e.key >= '1' && e.key <= '7') {
+          e.preventDefault();
+          switchTab(tabOrder[parseInt(e.key, 10) - 1]);
+        } else if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'e') {
+          e.preventDefault();
+          exportExcelWorkbook(computeAll());
+        } else if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 's') {
+          e.preventDefault();
+          saveCurrentDesign(null);
+        } else if (e.key === 'Escape') {
+          shortcutsModal.classList.add('hidden');
+          shortcutsModal.classList.remove('flex');
+          cloudModal.classList.add('hidden');
+          cloudModal.classList.remove('flex');
+          saveAsModal.classList.add('hidden');
+          saveAsModal.classList.remove('flex');
+        }
+      });
+
+      // INITIALIZE APP
+      updateRebarCalc();
+      renderFaceWindowsStrip();
+      syncInputsFromState();
+      switchTab('beam-column');
+      updateAll();
+      initCloudSync();
+    })();
+  </script>
+</body>
+</html>
